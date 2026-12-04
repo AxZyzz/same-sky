@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
     "data:build": "python scripts/build_worlds.py ..",
     "data:refresh": "python scripts/refresh_sources.py",
     "verify": "node scripts/validate.mjs"

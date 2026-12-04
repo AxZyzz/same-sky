@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scripture Atlas</title>
+  <meta name="description" content="Read the Old Testament, New Testament and Qur’an side by side and follow the connections between their verses.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='20' r='5' fill='%23ffba6b'/%3E%3Ccircle cx='23' cy='20' r='5' fill='%23a2adff'/%3E%3Ccircle cx='16' cy='9' r='5' fill='%2363e6c9'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <a class="brand" href="#/" aria-label="Scripture Atlas home"><span class="mark"><i></i><i></i><i></i></span>Scripture Atlas</a>
+      <nav class="tabs" aria-label="Views">
+        <button data-view="read" class="tab active">Read</button>
+        <button data-view="graph" class="tab">Names graph</button>
+      </nav>
+      <div class="search">
+        <input id="search" type="search" placeholder="Search words, names, or a reference like John 3:16" autocomplete="off" spellcheck="false" aria-label="Search">
+        <div id="results" class="results" hidden></div>
+      </div>
+    </header>
+    <main class="layout">
+      <aside id="library" class="library" aria-label="Library"></aside>
+      <section id="stage" class="stage">
+        <div id="reader" class="reader"></div>
+        <div id="graph" class="graph" hidden></div>
+      </section>
+      <aside id="inspector" class="inspector" aria-label="Details"></aside>
+    </main>
+    <div id="loading" class="loading">Loading 37,450 verses…</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

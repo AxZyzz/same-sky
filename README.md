@@ -1,6 +1,19 @@
 # Scripture Atlas
 
-A verse-cited comparative graph of the Old Testament (KJV), the New Testament (KJV) and the Qur’an (Sher Ali translation). The frontend has been removed and will be rebuilt. This repo currently holds the data pipeline and its output.
+A verse-cited comparative graph of the Old Testament (KJV), the New Testament (KJV) and the Qur’an (Sher Ali translation). The repo holds the data pipeline and a browser app that reads its output.
+
+## Run the app
+
+```sh
+npm ci
+npm run data:build   # first time only, see below
+npm run dev          # http://localhost:5190
+npm run build        # static site in dist/
+```
+
+The app has three parts. **Read** browses the three texts by book and chapter; selecting a verse lists every connection grouped by text and kind, with the quoted words highlighted and a link to the PDF page. **Search** takes words, names or a reference such as `john 3:16` (press `/` to focus it). **Names graph** is a 3D map of about 770 names; click one to read its verses in each text. Links are shareable: `#/v/<verse id>`, `#/e/<name>` and `#/g/<name>`.
+
+`dist/` contains copies of the source PDFs (`public/sources/`) and the full extracted text. Check the Sher Ali translation's copyright before publishing it.
 
 ## Build the data
 
