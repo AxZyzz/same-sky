@@ -1,0 +1,302 @@
+[
+  {
+    "from": {"corpus": "ot", "book": "Exodus", "chapter": 3, "verse": 5},
+    "to": {"corpus": "ot", "book": "Joshua", "chapter": 5, "verse": 15},
+    "kind": "related_passage",
+    "reason": "Moses and Joshua are each told to remove footwear because the place where they stand is holy. The gesture recurs in two distinct encounters.",
+    "fromQuote": "put off thy shoes from off thy feet, for the place whereon thou standest is holy ground",
+    "toQuote": "Loose thy shoe from off thy foot; for the place whereon thou standest is holy",
+    "fromPage": 49,
+    "toPage": 195
+  },
+  {
+    "from": {"corpus": "ot", "book": "Exodus", "chapter": 20, "verse": 8},
+    "to": {"corpus": "ot", "book": "Deuteronomy", "chapter": 5, "verse": 12},
+    "kind": "shared_teaching",
+    "reason": "Both passages command observance of the Sabbath as a holy day. Deuteronomy refers to the command already given.",
+    "fromQuote": "Remember the sabbath day, to keep it holy",
+    "toQuote": "Keep the sabbath day to sanctify it",
+    "fromPage": 65,
+    "toPage": 163
+  },
+  {
+    "from": {"corpus": "ot", "book": "Leviticus", "chapter": 19, "verse": 18},
+    "to": {"corpus": "ot", "book": "Leviticus", "chapter": 19, "verse": 34},
+    "kind": "shared_teaching",
+    "reason": "The instruction to love one's neighbour as oneself recurs in the treatment of the resident stranger. The latter verse recalls Israel's own experience as strangers in Egypt.",
+    "fromQuote": "thou shalt love thy neighbour as thyself",
+    "toQuote": "thou shalt love him as thyself; for ye were strangers in the land of Egypt",
+    "fromPage": 106,
+    "toPage": 107
+  },
+  {
+    "from": {"corpus": "ot", "book": "Deuteronomy", "chapter": 15, "verse": 8},
+    "to": {"corpus": "ot", "book": "Proverbs", "chapter": 22, "verse": 9},
+    "kind": "shared_teaching",
+    "reason": "Deuteronomy commands an open hand and a loan sufficient for a person's need. Proverbs blesses the person who shares bread with the poor.",
+    "fromQuote": "thou shalt open thine hand wide unto him, and shalt surely lend him sufficient for his need",
+    "toQuote": "he giveth of his bread to the poor",
+    "fromPage": 172,
+    "toPage": 539
+  },
+  {
+    "from": {"corpus": "ot", "book": "Exodus", "chapter": 14, "verse": 21},
+    "to": {"corpus": "ot", "book": "Psalms", "chapter": 106, "verse": 9},
+    "kind": "shared_event",
+    "reason": "Exodus describes the waters dividing and the seabed becoming dry. The psalm retells the drying of the Red Sea and the people's passage through it.",
+    "fromQuote": "made the sea dry land, and the waters were divided",
+    "toQuote": "He rebuked the Red sea also, and it was dried up",
+    "fromPage": 60,
+    "toPage": 508
+  },
+  {
+    "from": {"corpus": "nt", "book": "Matthew", "chapter": 22, "verse": 37},
+    "to": {"corpus": "nt", "book": "Mark", "chapter": 12, "verse": 30},
+    "kind": "shared_teaching",
+    "reason": "Matthew and Mark both attribute the command to love God with heart, soul, and mind to Jesus. Mark also names strength.",
+    "fromQuote": "Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind",
+    "toQuote": "thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind",
+    "fromPage": 23,
+    "toPage": 43
+  },
+  {
+    "from": {"corpus": "nt", "book": "Matthew", "chapter": 7, "verse": 12},
+    "to": {"corpus": "nt", "book": "Luke", "chapter": 6, "verse": 31},
+    "kind": "shared_teaching",
+    "reason": "Both Gospel passages instruct readers to treat others as they would wish to be treated. Matthew also identifies this teaching with the law and the prophets.",
+    "fromQuote": "whatsoever ye would that men should do to you, do ye even so to them",
+    "toQuote": "as ye would that men should do to you, do ye also to them likewise",
+    "fromPage": 7,
+    "toPage": 57
+  },
+  {
+    "from": {"corpus": "nt", "book": "Matthew", "chapter": 3, "verse": 16},
+    "to": {"corpus": "nt", "book": "Mark", "chapter": 1, "verse": 10},
+    "kind": "shared_event",
+    "reason": "Both Gospel accounts describe the Spirit descending like a dove as Jesus comes out of the water.",
+    "fromQuote": "he saw the Spirit of God descending like a dove",
+    "toQuote": "the Spirit like a dove descending upon him",
+    "fromPage": 3,
+    "toPage": 31
+  },
+  {
+    "from": {"corpus": "nt", "book": "Matthew", "chapter": 6, "verse": 9},
+    "to": {"corpus": "nt", "book": "Luke", "chapter": 11, "verse": 2},
+    "kind": "shared_teaching",
+    "reason": "Both Gospels record Jesus teaching how to pray, with the same opening words in the supplied King James text.",
+    "fromQuote": "Our Father which art in heaven, Hallowed be thy name",
+    "toQuote": "Our Father which art in heaven, Hallowed be thy name",
+    "fromPage": 6,
+    "toPage": 64
+  },
+  {
+    "from": {"corpus": "nt", "book": "Luke", "chapter": 1, "verse": 31},
+    "to": {"corpus": "nt", "book": "Matthew", "chapter": 1, "verse": 21},
+    "kind": "related_passage",
+    "reason": "The angelic messages to Mary in Luke and to Joseph in Matthew both give the name Jesus for the son who is to be born.",
+    "fromQuote": "bring forth a son, and shalt call his name JESUS",
+    "toQuote": "she shall bring forth a son, and thou shalt call his name JESUS",
+    "fromPage": 50,
+    "toPage": 2
+  },
+  {
+    "from": {"corpus": "q", "chapter": 2, "verse": 272},
+    "to": {"corpus": "q", "chapter": 2, "verse": 275},
+    "kind": "shared_teaching",
+    "reason": "The first verse calls open almsgiving good and prefers concealed aid to the poor. The second promises a reward for charitable spending in secret or openly.",
+    "fromQuote": "if you conceal them and give them to the poor, it is better for you",
+    "toQuote": "secretly and openly, have their reward with their Lord",
+    "fromPage": 77,
+    "toPage": 78
+  },
+  {
+    "from": {"corpus": "q", "chapter": 3, "verse": 46},
+    "to": {"corpus": "q", "chapter": 19, "verse": 20},
+    "kind": "shared_event",
+    "reason": "Both passages describe an announcement to Mary concerning a son. The first names Jesus and calls him the Messiah, while the second emphasizes the messenger and the promised righteous son.",
+    "fromQuote": "his name shall be the Messiah, Jesus, son of Mary",
+    "toQuote": "I may bestow on thee a righteous son",
+    "fromPage": 91,
+    "toPage": 449
+  },
+  {
+    "from": {"corpus": "q", "chapter": 19, "verse": 31},
+    "to": {"corpus": "q", "chapter": 4, "verse": 172},
+    "kind": "related_passage",
+    "reason": "The speech in Maryam presents Jesus as a Prophet. An-Nisa describes him by name as a Messenger of Allah.",
+    "fromQuote": "He has given me the Book, and made me a Prophet",
+    "toQuote": "the Messiah, Jesus, son of Mary, was only a Messenger of Allah",
+    "fromPage": 450,
+    "toPage": 160
+  },
+  {
+    "from": {"corpus": "q", "chapter": 12, "verse": 5},
+    "to": {"corpus": "q", "chapter": 12, "verse": 101},
+    "kind": "explicit_reference",
+    "reason": "Joseph tells his father about his dream near the start of the chapter. At their reunion he explicitly identifies what has happened as the fulfilment of that earlier dream.",
+    "fromQuote": "I saw in a dream eleven stars and the sun and the moon",
+    "toQuote": "this is the fulfilment of my dream of old",
+    "fromPage": 342,
+    "toPage": 359
+  },
+  {
+    "from": {"corpus": "ot", "book": "Genesis", "chapter": 15, "verse": 6},
+    "to": {"corpus": "nt", "book": "Romans", "chapter": 4, "verse": 3},
+    "kind": "quotation",
+    "reason": "Paul asks what scripture says and quotes the Genesis account of Abraham's belief being counted as righteousness.",
+    "fromQuote": "he believed in the LORD; and he counted it to him for righteousness",
+    "toQuote": "Abraham believed God, and it was counted unto him for righteousness",
+    "fromPage": 12,
+    "toPage": 136
+  },
+  {
+    "from": {"corpus": "ot", "book": "Deuteronomy", "chapter": 6, "verse": 5},
+    "to": {"corpus": "nt", "book": "Matthew", "chapter": 22, "verse": 37},
+    "kind": "quotation",
+    "reason": "Jesus' answer repeats Deuteronomy's command to love God with one's whole heart and soul. Matthew's wording names the mind where the Deuteronomy verse names might.",
+    "fromQuote": "love the LORD thy God with all thine heart, and with all thy soul, and with all thy might",
+    "toQuote": "love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind",
+    "fromPage": 164,
+    "toPage": 23
+  },
+  {
+    "from": {"corpus": "ot", "book": "Leviticus", "chapter": 19, "verse": 18},
+    "to": {"corpus": "nt", "book": "Matthew", "chapter": 22, "verse": 39},
+    "kind": "quotation",
+    "reason": "Jesus' second commandment in Matthew repeats the wording of Leviticus about loving one's neighbour as oneself.",
+    "fromQuote": "thou shalt love thy neighbour as thyself",
+    "toQuote": "Thou shalt love thy neighbour as thyself",
+    "fromPage": 106,
+    "toPage": 23
+  },
+  {
+    "from": {"corpus": "ot", "book": "Hosea", "chapter": 11, "verse": 1},
+    "to": {"corpus": "nt", "book": "Matthew", "chapter": 2, "verse": 15},
+    "kind": "quotation",
+    "reason": "Hosea speaks of Israel as the child called out of Egypt. Matthew cites the prophet's wording in the story of Jesus' childhood.",
+    "fromQuote": "When Israel was a child, then I loved him, and called my son out of Egypt",
+    "toQuote": "Out of Egypt have I called my son",
+    "fromPage": 722,
+    "toPage": 3
+  },
+  {
+    "from": {"corpus": "ot", "book": "Isaiah", "chapter": 40, "verse": 3},
+    "to": {"corpus": "nt", "book": "Matthew", "chapter": 3, "verse": 3},
+    "kind": "quotation",
+    "reason": "Matthew names Esaias, the King James spelling of Isaiah in this verse, and quotes the voice in the wilderness when introducing John the Baptist.",
+    "fromQuote": "The voice of him that crieth in the wilderness, Prepare ye the way of the LORD",
+    "toQuote": "The voice of one crying in the wilderness, Prepare ye the way of the Lord",
+    "fromPage": 582,
+    "toPage": 3
+  },
+  {
+    "from": {"corpus": "ot", "book": "Genesis", "chapter": 37, "verse": 9},
+    "to": {"corpus": "q", "chapter": 12, "verse": 5},
+    "kind": "shared_event",
+    "reason": "Both tell of Joseph dreaming that the sun, moon, and eleven stars bow to him. Genesis has him tell his brothers in this verse, while the Qur'anic passage has him speak to his father.",
+    "fromQuote": "the sun and the moon and the eleven stars made obeisance to me",
+    "toQuote": "I saw in a dream eleven stars and the sun and the moon",
+    "fromPage": 34,
+    "toPage": 342
+  },
+  {
+    "from": {"corpus": "ot", "book": "Exodus", "chapter": 3, "verse": 5},
+    "to": {"corpus": "q", "chapter": 20, "verse": 13},
+    "kind": "shared_event",
+    "reason": "In both accounts Moses is told to remove his shoes because the place is sacred. The Qur'anic verse identifies the location as the Valley of Tuwa.",
+    "fromQuote": "put off thy shoes from off thy feet, for the place whereon thou standest is holy ground",
+    "toQuote": "So take off thy shoes; for thou art in the sacred Valley",
+    "fromPage": 49,
+    "toPage": 459
+  },
+  {
+    "from": {"corpus": "ot", "book": "Exodus", "chapter": 14, "verse": 21},
+    "to": {"corpus": "q", "chapter": 26, "verse": 64},
+    "kind": "shared_event",
+    "reason": "Both passages portray the sea parting in the story of Moses. Exodus describes Moses stretching out his hand and a wind, while the Qur'anic verse describes a command to strike the sea with his rod.",
+    "fromQuote": "the LORD caused the sea to go back by a strong east wind",
+    "toQuote": "Strike the sea with thy rod.' Thereupon it parted",
+    "fromPage": 60,
+    "toPage": 547
+  },
+  {
+    "from": {"corpus": "ot", "book": "Genesis", "chapter": 2, "verse": 7},
+    "to": {"corpus": "q", "chapter": 3, "verse": 60},
+    "kind": "related_passage",
+    "reason": "Genesis describes God forming the first man from dust. The Qur'anic verse recalls Adam's creation from dust in a comparison concerning Jesus.",
+    "fromQuote": "the LORD God formed man of the dust of the ground",
+    "toQuote": "He created him out of dust",
+    "fromPage": 3,
+    "toPage": 94
+  },
+  {
+    "from": {"corpus": "ot", "book": "Genesis", "chapter": 22, "verse": 2},
+    "to": {"corpus": "q", "chapter": 37, "verse": 103},
+    "kind": "contrast",
+    "reason": "Genesis commands Abraham to offer Isaac and names him explicitly. In the Qur'anic verse, Abraham describes a dream of the act and addresses his son without naming him there.",
+    "fromQuote": "Take now thy son, thine only son Isaac, whom thou lovest",
+    "toQuote": "I have seen in a dream that I am slaughtering thee",
+    "fromPage": 17,
+    "toPage": 673
+  },
+  {
+    "from": {"corpus": "nt", "book": "Luke", "chapter": 1, "verse": 31},
+    "to": {"corpus": "q", "chapter": 3, "verse": 46},
+    "kind": "shared_event",
+    "reason": "Both passages include an announcement to Mary identifying the son to come as Jesus. The Qur'anic verse also gives him the title Messiah.",
+    "fromQuote": "bring forth a son, and shalt call his name JESUS",
+    "toQuote": "his name shall be the Messiah, Jesus, son of Mary",
+    "fromPage": 50,
+    "toPage": 91
+  },
+  {
+    "from": {"corpus": "nt", "book": "Luke", "chapter": 24, "verse": 19},
+    "to": {"corpus": "q", "chapter": 19, "verse": 31},
+    "kind": "related_passage",
+    "reason": "In Luke, people recounting Jesus' life describe him as a prophet mighty in deed and word. In Maryam, Jesus himself says that God made him a Prophet.",
+    "fromQuote": "Jesus of Nazareth, which was a prophet mighty in deed and word",
+    "toQuote": "He has given me the Book, and made me a Prophet",
+    "fromPage": 80,
+    "toPage": 450
+  },
+  {
+    "from": {"corpus": "nt", "book": "Matthew", "chapter": 6, "verse": 4},
+    "to": {"corpus": "q", "chapter": 2, "verse": 272},
+    "kind": "shared_teaching",
+    "reason": "Matthew speaks of a divine reward for almsgiving done in secret. The Qur'anic verse also commends concealed giving to the poor and calls open almsgiving good.",
+    "fromQuote": "That thine alms may be in secret",
+    "toQuote": "if you conceal them and give them to the poor, it is better for you",
+    "fromPage": 5,
+    "toPage": 77
+  },
+  {
+    "from": {"corpus": "nt", "book": "Matthew", "chapter": 4, "verse": 10},
+    "to": {"corpus": "q", "chapter": 3, "verse": 52},
+    "kind": "shared_teaching",
+    "reason": "Matthew presents Jesus citing a command to worship and serve God alone. The Qur'an presents Jesus telling his audience to worship Allah, whom he calls both his Lord and theirs.",
+    "fromQuote": "Thou shalt worship the Lord thy God, and him only shalt thou serve",
+    "toQuote": "Allah is my Lord and your Lord; so worship Him",
+    "fromPage": 4,
+    "toPage": 92
+  },
+  {
+    "from": {"corpus": "nt", "book": "1 John", "chapter": 4, "verse": 15},
+    "to": {"corpus": "q", "chapter": 4, "verse": 172},
+    "kind": "contrast",
+    "reason": "First John commends confessing Jesus as the Son of God. The Qur'anic verse calls Jesus a Messenger and explicitly denies that Allah should have a son.",
+    "fromQuote": "Jesus is the Son of God",
+    "toQuote": "Far is it from His Holiness that He should have a son",
+    "fromPage": 213,
+    "toPage": 160
+  },
+  {
+    "from": {"corpus": "nt", "book": "Matthew", "chapter": 19, "verse": 21},
+    "to": {"corpus": "q", "chapter": 19, "verse": 32},
+    "kind": "related_passage",
+    "reason": "In Matthew, Jesus tells a person to sell what he owns and give to the poor. In Maryam, Jesus says that prayer and almsgiving were enjoined on him for his lifetime.",
+    "fromQuote": "sell that thou hast, and give to the poor",
+    "toQuote": "enjoined upon me Prayer and almsgiving so long as I live",
+    "fromPage": 19,
+    "toPage": 450
+  }
+]

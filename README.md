@@ -1,35 +1,58 @@
 # Scripture Atlas
 
-Scripture Atlas is a verse-cited 3D explorer for the Old Testament, New Testament, and Qur’an. The charity pilot presents five comparisons across nine passages. You can follow a highlighted path, read the verses side by side, change editions, and download the JSON-LD graph.
+A verse-cited comparative graph of the Old Testament (KJV), the New Testament (KJV) and the Qur’an (Sher Ali translation). The frontend has been removed and will be rebuilt. This repo currently holds the data pipeline and its output.
 
-## Run locally
+## Build the data
 
 ```sh
-npm ci
-npm run dev
+npm run data:build
 ```
 
-`npm run build` validates the dataset and writes a self-contained static site to `dist`. Use `npm run preview` to inspect that build.
+This runs `python scripts/build_worlds.py ..` and expects `KJVold.pdf`, `KJVnew.pdf` and `Holy-Quran-English.pdf` in the parent folder. It needs Python with `pymupdf`. Three downloaded files are git-ignored and must be in place before a build:
 
-## Source coverage
+- `scripts/tessdata/eng.traineddata`: Tesseract English model, lets the Qur’an extractor repair unreadable verse numbers.
+- `data/external/cross_references.txt`: unzip `https://a.openbible.info/data/cross-references.zip` (about 2 MB).
+- `scripts/models/model.onnx` and `tokenizer.json`: from Hugging Face `sentence-transformers/all-MiniLM-L6-v2` (`onnx/model.onnx`, about 90 MB, and `tokenizer.json`).
 
-The edition catalog indexes eBible, QuranEnc, and Quran.com source records alongside all 20 canonical Arabic transmissions. Provider inventories overlap and include partial texts or translation resources. Catalog records link to the providers. The charity pack contains cited excerpts from ten Hebrew, Greek, Arabic, and English textual sources.
+The first build embeds every verse (about 10 minutes) and caches the vectors in `data/cache/`.
 
-The Qur’an’s pilot passage IDs use Ḥafṣ verse numbering. The Warsh receipts show their own numbers, including Warsh 2:270 for the passage indexed at Ḥafṣ 2:271. Further readings need edition-specific alignments and source links. Bible editions can also use different book selections and verse numbering.
+| Script | Does |
+|--------|------|
+| `ingest_kjv.py` | Extracts 31,102 KJV verses with PDF page evidence and checks book, chapter and verse counts. |
+| `ingest_quran.py` | Extracts 6,348 Sher Ali verses from the scanned PDF. Recovers verse numbers lost to scan errors by sentence boundary, by OCR of the affected pages, and by five documented manual splits. Verses repaired this way carry a `flags` entry. |
+| `crossrefs.py` | Loads the OpenBible.info cross-references (CC-BY) and keeps pairs with 10 or more votes: about 40,000 OT and NT pairs. |
+| `meaning.py` | Embeds every verse with a sentence model and links verses whose meaning is close (cosine 0.65 or higher). |
+| `connections.py` | Finds people, places and groups, and links verses across texts that share names or distinctive vocabulary. |
+| `build_worlds.py` | Combines everything, adds the curated links and writes the browser pack, the Obsidian vault and the audit. |
 
-## Add or review data
+Numbering in the Qur’an follows the printed Sher Ali edition, which numbers the opening formula as verse 1 (so 2:256 here is Ḥafṣ 2:255).
 
-- `data/charity.json` records the scoped comparisons and the exact verses supporting each observation.
-- `scripts/refresh_sources.py` reads the publishers’ structured formats and writes the catalog, JSON-LD, and verbatim evidence fingerprint file. Run `npm run data:refresh` with Python and Internet access, then run `npm run verify`. Inspect upstream text and version changes alongside the editorial claims before publishing the refreshed pack.
-- `public/data/ontology.json` declares the node classes, relation types, and publication states.
-- `review/pending.json` holds inferred claims for manual review. The website serves the verified graph from `public/data/charity.jsonld`. The validator checks citation completeness, text fingerprints, linked types, and exclusion of pending claims. The editorial observations are reviewed against the verses when the pack is curated.
+## Output
 
-The JSON-LD format and review workflow are informed by [KumoKG](https://github.com/HimanshuMohanty-Git24/kumokg). The path and comparison experience takes inspiration from [Viśvarūpa](https://visvarupa.vercel.app/).
+- `public/data/worlds/index.json`: manifest, topics, relation kinds, counts.
+- `public/data/worlds/books/*.json`: one file per chapter with verse text, PDF pages, topics, entities and links.
+- `public/data/worlds/entities.json` and `entity-graph.json`: every name with its verses in each text, and which names appear together.
+- `public/data/worlds/search.json`: every verse for full-text search.
+- `public/data/worlds/scripture-worlds.zip` and `vault/`: an Obsidian vault with a note per verse, topic and entity.
+- `data/import-audit.json`: extraction counts and source digests.
 
-## Passage sources
+## Kinds of link
 
-- World English Bible, American Standard Version, Westminster Leningrad Codex, and the SBL Greek New Testament. Edition versions and terms are linked in each passage. [eBible](https://ebible.org/Scriptures/copyright.php)
-- Translation by Talal Itani, ClearQuran.com. [ClearQuran credits and reuse terms](https://clearquran.com/download/)
-- English Translation by Rowwad Translation Center, QuranEnc.com. The edition panel includes the recorded version and source footnotes. [QuranEnc reuse terms](https://quranenc.com/en/home/api/)
-- Tanzil Uthmani Arabic text. The unmodified copyright notice accompanies the graph. [Tanzil Project](https://tanzil.net/) · [Text terms](https://tanzil.net/docs/text_license)
-- Warsh Muṣḥaf al-Madīnah, King Fahd Glorious Qur’an Printing Complex, edition 2.1. [Official archive mirror](https://cdn.quran.ws/KFGQPC/resources/quran-dev/uthmanic-warsh/UthmanicWarsh_v2-1.zip) · [Warsh page viewer](https://pdf.quran.ws/warsh/) · [Usage terms](https://quran.ws/docs/reference/licensing/)
+| Kind | Source |
+|------|--------|
+| quotation, shared event, shared teaching, contrast, explicit reference, related passage | Written by hand in `data/curated-links.json`. Both quotes and PDF pages are checked against the extracted text. |
+| shared wording | Eight or more identical consecutive words. |
+| shared name | The two verses name the same person, place or group (`data/entity-seeds.json` records spelling variants such as Abram/Abraham). |
+| cross-reference | Imported from OpenBible.info. Bible verses only. |
+| similar meaning | A sentence-embedding model scores the two verses as close. It finds topical closeness in English, not theological equivalence, and it is the only automatic link type that is not tied to exact words. Read both verses before relying on it. |
+| shared distinctive words | Rare words the two verses share. This is a lexical match, not a claim about meaning. |
+
+Names are matched by spelling. A name shared by several people (John, Joseph, Mary) is down-weighted and marked ambiguous. Identifications that rest on later tradition (Talut and Saul, Idris and Enoch) sit in `proposedIdentities` and the vault’s `Review/Pending.md`, and are never merged.
+
+## Earlier charity pilot
+
+`data/charity.json`, `public/data/charity.jsonld`, `scripts/refresh_sources.py` and `scripts/validate.mjs` hold the first pilot (five comparisons on charity). `npm run verify` still validates it.
+
+## Credits
+
+Cross-references from [OpenBible.info](https://www.openbible.info/labs/cross-references/), licensed CC-BY. Sentence model: `all-MiniLM-L6-v2` by sentence-transformers.

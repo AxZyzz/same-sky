@@ -1,3 +1,10 @@
 node_modules/
 dist/
 __pycache__/
+scripts/tessdata/
+vault/
+public/data/worlds/
+public/sources/
+scripts/models/
+data/cache/
+data/external/
