@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "vocabulary": "urn:scripture-atlas:vocabulary:",
+  "classes": {
+    "Corpus": "A collection label such as Old Testament, New Testament, or Qur’an.",
+    "Canon": "The collection of books recognized within a specified tradition.",
+    "Edition": "An attributed, versioned textual source in a named language, canon or reading tradition as applicable.",
+    "Passage": "A stable passage identity with a reference range and parallel edition-specific receipts.",
+    "Person": "A cited person in a text. Descriptions and roles attach as source-attributed observations.",
+    "Place": "A cited geographic or narrative place. Proposed cross-text identities retain separate evidence and review status.",
+    "Concept": "An editorial topic indexing cited observations across texts.",
+    "Practice": "A specific action, duty, or form of conduct attested in passages.",
+    "Theme": "An entry point for a set of linked comparisons.",
+    "Interpretation": "An attributed reading of a passage with verse evidence and a cited commentary or other interpretive source.",
+    "Comparison": "A passage-level reading aid derived from at least two independently supported observations.",
+    "Observation": "A typed subject–predicate–object statement with evidence, editorial status, and support at exact verses.",
+    "Evidence": "A named edition, its exact verse number or range, the verbatim text, and a direct source link."
+  },
+  "predicates": {
+    "mentions": { "subject": ["Passage"], "object": ["Person", "Place", "Concept", "Practice"] },
+    "describes": { "subject": ["Passage"], "object": ["Comparison", "Person", "Place", "Concept", "Practice"] },
+    "commends": { "subject": ["Passage"], "object": ["Comparison", "Practice"] },
+    "prescribes": { "subject": ["Passage"], "object": ["Comparison", "Practice"] },
+    "warnsAgainst": { "subject": ["Passage"], "object": ["Comparison", "Practice"] },
+    "quotes": { "subject": ["Passage"], "object": ["Passage"] },
+    "historicalAllusion": { "subject": ["Passage"], "object": ["Passage"], "requiresHistoricalEvidence": true },
+    "divergentInterpretation": { "subject": ["Interpretation"], "object": ["Interpretation"], "requiresCommentaryEvidence": true }
+  },
+  "comparisonKinds": ["shared", "difference"],
+  "publication": { "basis": "explicit", "status": "verified", "inferredQueueStatus": "pending" }
+}

@@ -1,0 +1,534 @@
+[
+  {
+    "receipt": "engwebp:deuteronomy-15-7-11",
+    "number": 7,
+    "reference": "Deuteronomy 15:7",
+    "digest": "e40953e0d9cafd19572b80083518a426befc4cdb2ca783da645ea49058d7e50e",
+    "source": "https://ebible.org/engwebp/DEU15.htm#V7"
+  },
+  {
+    "receipt": "engwebp:deuteronomy-15-7-11",
+    "number": 8,
+    "reference": "Deuteronomy 15:8",
+    "digest": "f4373effd05ecf99d58d0fe41939685942012e5fc9984fbd89e8595706680fbb",
+    "source": "https://ebible.org/engwebp/DEU15.htm#V8"
+  },
+  {
+    "receipt": "engwebp:deuteronomy-15-7-11",
+    "number": 9,
+    "reference": "Deuteronomy 15:9",
+    "digest": "bff46c47af4cf4c0b4cee0c4cebbcfd5254d81f3217461a1ed71cb9d3c045bbb",
+    "source": "https://ebible.org/engwebp/DEU15.htm#V9"
+  },
+  {
+    "receipt": "engwebp:deuteronomy-15-7-11",
+    "number": 10,
+    "reference": "Deuteronomy 15:10",
+    "digest": "5248ec05feb70950d7601ec1b8ba15f3553c929cdc78effad7930210e2881e90",
+    "source": "https://ebible.org/engwebp/DEU15.htm#V10"
+  },
+  {
+    "receipt": "engwebp:deuteronomy-15-7-11",
+    "number": 11,
+    "reference": "Deuteronomy 15:11",
+    "digest": "363c7180c52382a69e77e0d2ace40c595958adbeb60709170268c376b2b30c6f",
+    "source": "https://ebible.org/engwebp/DEU15.htm#V11"
+  },
+  {
+    "receipt": "engwebp:deuteronomy-14-28-29",
+    "number": 28,
+    "reference": "Deuteronomy 14:28",
+    "digest": "5947c23abe1c7d83583f1f53ca5f69087ad94876339d0ee56444ae1043472360",
+    "source": "https://ebible.org/engwebp/DEU14.htm#V28"
+  },
+  {
+    "receipt": "engwebp:deuteronomy-14-28-29",
+    "number": 29,
+    "reference": "Deuteronomy 14:29",
+    "digest": "f93efda8959ec319814ab0c9417062f6331c3f3a8ee1380d8db4830182b7879c",
+    "source": "https://ebible.org/engwebp/DEU14.htm#V29"
+  },
+  {
+    "receipt": "engwebp:matthew-6-1-2",
+    "number": 1,
+    "reference": "Matthew 6:1",
+    "digest": "91201548be08c0cc2c7e1fb3c3987b58ad55eee0289171bf3a703734fb7cce36",
+    "source": "https://ebible.org/engwebp/MAT06.htm#V1"
+  },
+  {
+    "receipt": "engwebp:matthew-6-1-2",
+    "number": 2,
+    "reference": "Matthew 6:2",
+    "digest": "e64ef353b089119e4626ae39dfc7504b93ec88ded77b0d66a178a7e51eb1041f",
+    "source": "https://ebible.org/engwebp/MAT06.htm#V2"
+  },
+  {
+    "receipt": "engwebp:matthew-6-3-4",
+    "number": 3,
+    "reference": "Matthew 6:3",
+    "digest": "fa87c17a1c1aaef22eb426eeaa53ccc603c2f64de521110842047d716eba7276",
+    "source": "https://ebible.org/engwebp/MAT06.htm#V3"
+  },
+  {
+    "receipt": "engwebp:matthew-6-3-4",
+    "number": 4,
+    "reference": "Matthew 6:4",
+    "digest": "adfdc5d31051368662d3609c125950ce0574f92aedf4d6db843b47605167f435",
+    "source": "https://ebible.org/engwebp/MAT06.htm#V4"
+  },
+  {
+    "receipt": "engwebp:2-corinthians-9-5-7",
+    "number": 5,
+    "reference": "2 Corinthians 9:5",
+    "digest": "f99c32f7e867afeaf483fab08e2d2c94de9ec42bbe88ca240674825ce7ecd41f",
+    "source": "https://ebible.org/engwebp/2CO09.htm#V5"
+  },
+  {
+    "receipt": "engwebp:2-corinthians-9-5-7",
+    "number": 6,
+    "reference": "2 Corinthians 9:6",
+    "digest": "5531100c72a969a1c00b729271a4c4f9f461ad6f8963672a5fff212984452193",
+    "source": "https://ebible.org/engwebp/2CO09.htm#V6"
+  },
+  {
+    "receipt": "engwebp:2-corinthians-9-5-7",
+    "number": 7,
+    "reference": "2 Corinthians 9:7",
+    "digest": "06a26ef2f0cb6e07de875a22b364afc4cab8b6053f682f4cd830a45c8ef0151b",
+    "source": "https://ebible.org/engwebp/2CO09.htm#V7"
+  },
+  {
+    "receipt": "eng-web-c:deuteronomy-15-7-11",
+    "number": 7,
+    "reference": "Deuteronomy 15:7",
+    "digest": "e40953e0d9cafd19572b80083518a426befc4cdb2ca783da645ea49058d7e50e",
+    "source": "https://ebible.org/eng-web-c/DEU15.htm#V7"
+  },
+  {
+    "receipt": "eng-web-c:deuteronomy-15-7-11",
+    "number": 8,
+    "reference": "Deuteronomy 15:8",
+    "digest": "f4373effd05ecf99d58d0fe41939685942012e5fc9984fbd89e8595706680fbb",
+    "source": "https://ebible.org/eng-web-c/DEU15.htm#V8"
+  },
+  {
+    "receipt": "eng-web-c:deuteronomy-15-7-11",
+    "number": 9,
+    "reference": "Deuteronomy 15:9",
+    "digest": "bff46c47af4cf4c0b4cee0c4cebbcfd5254d81f3217461a1ed71cb9d3c045bbb",
+    "source": "https://ebible.org/eng-web-c/DEU15.htm#V9"
+  },
+  {
+    "receipt": "eng-web-c:deuteronomy-15-7-11",
+    "number": 10,
+    "reference": "Deuteronomy 15:10",
+    "digest": "5248ec05feb70950d7601ec1b8ba15f3553c929cdc78effad7930210e2881e90",
+    "source": "https://ebible.org/eng-web-c/DEU15.htm#V10"
+  },
+  {
+    "receipt": "eng-web-c:deuteronomy-15-7-11",
+    "number": 11,
+    "reference": "Deuteronomy 15:11",
+    "digest": "363c7180c52382a69e77e0d2ace40c595958adbeb60709170268c376b2b30c6f",
+    "source": "https://ebible.org/eng-web-c/DEU15.htm#V11"
+  },
+  {
+    "receipt": "eng-web-c:deuteronomy-14-28-29",
+    "number": 28,
+    "reference": "Deuteronomy 14:28",
+    "digest": "5947c23abe1c7d83583f1f53ca5f69087ad94876339d0ee56444ae1043472360",
+    "source": "https://ebible.org/eng-web-c/DEU14.htm#V28"
+  },
+  {
+    "receipt": "eng-web-c:deuteronomy-14-28-29",
+    "number": 29,
+    "reference": "Deuteronomy 14:29",
+    "digest": "f93efda8959ec319814ab0c9417062f6331c3f3a8ee1380d8db4830182b7879c",
+    "source": "https://ebible.org/eng-web-c/DEU14.htm#V29"
+  },
+  {
+    "receipt": "eng-web-c:matthew-6-1-2",
+    "number": 1,
+    "reference": "Matthew 6:1",
+    "digest": "91201548be08c0cc2c7e1fb3c3987b58ad55eee0289171bf3a703734fb7cce36",
+    "source": "https://ebible.org/eng-web-c/MAT06.htm#V1"
+  },
+  {
+    "receipt": "eng-web-c:matthew-6-1-2",
+    "number": 2,
+    "reference": "Matthew 6:2",
+    "digest": "e64ef353b089119e4626ae39dfc7504b93ec88ded77b0d66a178a7e51eb1041f",
+    "source": "https://ebible.org/eng-web-c/MAT06.htm#V2"
+  },
+  {
+    "receipt": "eng-web-c:matthew-6-3-4",
+    "number": 3,
+    "reference": "Matthew 6:3",
+    "digest": "fa87c17a1c1aaef22eb426eeaa53ccc603c2f64de521110842047d716eba7276",
+    "source": "https://ebible.org/eng-web-c/MAT06.htm#V3"
+  },
+  {
+    "receipt": "eng-web-c:matthew-6-3-4",
+    "number": 4,
+    "reference": "Matthew 6:4",
+    "digest": "adfdc5d31051368662d3609c125950ce0574f92aedf4d6db843b47605167f435",
+    "source": "https://ebible.org/eng-web-c/MAT06.htm#V4"
+  },
+  {
+    "receipt": "eng-web-c:2-corinthians-9-5-7",
+    "number": 5,
+    "reference": "2 Corinthians 9:5",
+    "digest": "f99c32f7e867afeaf483fab08e2d2c94de9ec42bbe88ca240674825ce7ecd41f",
+    "source": "https://ebible.org/eng-web-c/2CO09.htm#V5"
+  },
+  {
+    "receipt": "eng-web-c:2-corinthians-9-5-7",
+    "number": 6,
+    "reference": "2 Corinthians 9:6",
+    "digest": "5531100c72a969a1c00b729271a4c4f9f461ad6f8963672a5fff212984452193",
+    "source": "https://ebible.org/eng-web-c/2CO09.htm#V6"
+  },
+  {
+    "receipt": "eng-web-c:2-corinthians-9-5-7",
+    "number": 7,
+    "reference": "2 Corinthians 9:7",
+    "digest": "06a26ef2f0cb6e07de875a22b364afc4cab8b6053f682f4cd830a45c8ef0151b",
+    "source": "https://ebible.org/eng-web-c/2CO09.htm#V7"
+  },
+  {
+    "receipt": "eng-asv:deuteronomy-15-7-11",
+    "number": 7,
+    "reference": "Deuteronomy 15:7",
+    "digest": "6c429dbb449bea18cbd92fcd5defa7aa1a2b93ec815dffb37f83a7aded14200e",
+    "source": "https://ebible.org/eng-asv/DEU15.htm#V7"
+  },
+  {
+    "receipt": "eng-asv:deuteronomy-15-7-11",
+    "number": 8,
+    "reference": "Deuteronomy 15:8",
+    "digest": "8a61d2c86e02a703e26720e645f198411d87b52fec2ab877e66f7db3d849263c",
+    "source": "https://ebible.org/eng-asv/DEU15.htm#V8"
+  },
+  {
+    "receipt": "eng-asv:deuteronomy-15-7-11",
+    "number": 9,
+    "reference": "Deuteronomy 15:9",
+    "digest": "009dba6ada07d40c4e82f650e7f0fa77aa40f9417c724e7367e0a2e3ef0fa11b",
+    "source": "https://ebible.org/eng-asv/DEU15.htm#V9"
+  },
+  {
+    "receipt": "eng-asv:deuteronomy-15-7-11",
+    "number": 10,
+    "reference": "Deuteronomy 15:10",
+    "digest": "bb8687e44d68e9a7759b6507c6ea4b70632e46ddcab11a8499c464016283d8aa",
+    "source": "https://ebible.org/eng-asv/DEU15.htm#V10"
+  },
+  {
+    "receipt": "eng-asv:deuteronomy-15-7-11",
+    "number": 11,
+    "reference": "Deuteronomy 15:11",
+    "digest": "ea4730e64110407f3d134ea6eb1df770dd85c813d63ede3fce891220d0128e1d",
+    "source": "https://ebible.org/eng-asv/DEU15.htm#V11"
+  },
+  {
+    "receipt": "eng-asv:deuteronomy-14-28-29",
+    "number": 28,
+    "reference": "Deuteronomy 14:28",
+    "digest": "7387dc562cc8f3ad73e6242f2dc2081e917f21afdcd271f6445e9410b61aa259",
+    "source": "https://ebible.org/eng-asv/DEU14.htm#V28"
+  },
+  {
+    "receipt": "eng-asv:deuteronomy-14-28-29",
+    "number": 29,
+    "reference": "Deuteronomy 14:29",
+    "digest": "c0eb46b0fbc019ca206498f45f8a4a2dc56fca42c41be51cd435ddc3e9348258",
+    "source": "https://ebible.org/eng-asv/DEU14.htm#V29"
+  },
+  {
+    "receipt": "eng-asv:matthew-6-1-2",
+    "number": 1,
+    "reference": "Matthew 6:1",
+    "digest": "e2db848df4b4569c385e116efdd49fce9aabc3201f0fba36b782e11ab9bd614c",
+    "source": "https://ebible.org/eng-asv/MAT06.htm#V1"
+  },
+  {
+    "receipt": "eng-asv:matthew-6-1-2",
+    "number": 2,
+    "reference": "Matthew 6:2",
+    "digest": "4b0cbbcd82172eb2e3a66c329d50ebedff4bc7fbb742e089e13fc745e46ed640",
+    "source": "https://ebible.org/eng-asv/MAT06.htm#V2"
+  },
+  {
+    "receipt": "eng-asv:matthew-6-3-4",
+    "number": 3,
+    "reference": "Matthew 6:3",
+    "digest": "fd79d4342ec70d83c44a543d8246099cbae0bc09b693d4ba3172ee4da946d54c",
+    "source": "https://ebible.org/eng-asv/MAT06.htm#V3"
+  },
+  {
+    "receipt": "eng-asv:matthew-6-3-4",
+    "number": 4,
+    "reference": "Matthew 6:4",
+    "digest": "09e469f569630be48542850e577ce60a62f01edaf053f0d16d8612f17debe173",
+    "source": "https://ebible.org/eng-asv/MAT06.htm#V4"
+  },
+  {
+    "receipt": "eng-asv:2-corinthians-9-5-7",
+    "number": 5,
+    "reference": "2 Corinthians 9:5",
+    "digest": "d7a3f336b991f1d516082bfa9f8a8d9be6be5349ab0bb09b45cb3426af166cdf",
+    "source": "https://ebible.org/eng-asv/2CO09.htm#V5"
+  },
+  {
+    "receipt": "eng-asv:2-corinthians-9-5-7",
+    "number": 6,
+    "reference": "2 Corinthians 9:6",
+    "digest": "f041e8fdfdc990d8b2b0c6d7381cbfc88f7f88aaf68009403269ebea182b0379",
+    "source": "https://ebible.org/eng-asv/2CO09.htm#V6"
+  },
+  {
+    "receipt": "eng-asv:2-corinthians-9-5-7",
+    "number": 7,
+    "reference": "2 Corinthians 9:7",
+    "digest": "41510244d7d3ef8e1a4f98f252857c5ab6e322d7545c87344a7e8e24a7d205cd",
+    "source": "https://ebible.org/eng-asv/2CO09.htm#V7"
+  },
+  {
+    "receipt": "hebwlc:deuteronomy-15-7-11",
+    "number": 7,
+    "reference": "Deuteronomy 15:7",
+    "digest": "4c2ad5932a2bac9ad2dbf95c83c9c1c838fe08521f5d62ff72bf2a3485bec6b1",
+    "source": "https://ebible.org/hebwlc/DEU15.htm#V7"
+  },
+  {
+    "receipt": "hebwlc:deuteronomy-15-7-11",
+    "number": 8,
+    "reference": "Deuteronomy 15:8",
+    "digest": "bec685827faedabc51053ab142ba467784c94b12658e1edeeb1fd5cfe8bd1fea",
+    "source": "https://ebible.org/hebwlc/DEU15.htm#V8"
+  },
+  {
+    "receipt": "hebwlc:deuteronomy-15-7-11",
+    "number": 9,
+    "reference": "Deuteronomy 15:9",
+    "digest": "9d382c50bd24883c87c28b47a7572729c621138e12ab9c5f73281ab5acf75fe1",
+    "source": "https://ebible.org/hebwlc/DEU15.htm#V9"
+  },
+  {
+    "receipt": "hebwlc:deuteronomy-15-7-11",
+    "number": 10,
+    "reference": "Deuteronomy 15:10",
+    "digest": "63f5968bae8e717dd6b8aa7b4ad6eb5acb45cdeb1bfdbf1ea92838b25f28cb7d",
+    "source": "https://ebible.org/hebwlc/DEU15.htm#V10"
+  },
+  {
+    "receipt": "hebwlc:deuteronomy-15-7-11",
+    "number": 11,
+    "reference": "Deuteronomy 15:11",
+    "digest": "c3f89ce38057c8547e389e7642b5cd3abb256e63815f3feca6a128e40775dabc",
+    "source": "https://ebible.org/hebwlc/DEU15.htm#V11"
+  },
+  {
+    "receipt": "hebwlc:deuteronomy-14-28-29",
+    "number": 28,
+    "reference": "Deuteronomy 14:28",
+    "digest": "75a892e232c021fdab209e60cc6be6f77efe17e8b6b3b5276955bc99449a1c34",
+    "source": "https://ebible.org/hebwlc/DEU14.htm#V28"
+  },
+  {
+    "receipt": "hebwlc:deuteronomy-14-28-29",
+    "number": 29,
+    "reference": "Deuteronomy 14:29",
+    "digest": "62aa0459a8a6c9c930fb01b6d2ed6142367a680e7f23459a8cf1b109bc388da9",
+    "source": "https://ebible.org/hebwlc/DEU14.htm#V29"
+  },
+  {
+    "receipt": "grcsbl:matthew-6-1-2",
+    "number": 1,
+    "reference": "Matthew 6:1",
+    "digest": "5f1c5c25d5da2a301e0316ae43239e7c39aeee19a85cc56414feee8bd7612d01",
+    "source": "https://ebible.org/grcsbl/MAT06.htm#V1"
+  },
+  {
+    "receipt": "grcsbl:matthew-6-1-2",
+    "number": 2,
+    "reference": "Matthew 6:2",
+    "digest": "6168fc795b2f472b18f704bc1511f6bfc333ac7897d1aad3e5f78dae414437d7",
+    "source": "https://ebible.org/grcsbl/MAT06.htm#V2"
+  },
+  {
+    "receipt": "grcsbl:matthew-6-3-4",
+    "number": 3,
+    "reference": "Matthew 6:3",
+    "digest": "4e96b9845a0869e5605fc3a92f1e99abcb79eec89f718e8ff2bfaa758716c191",
+    "source": "https://ebible.org/grcsbl/MAT06.htm#V3"
+  },
+  {
+    "receipt": "grcsbl:matthew-6-3-4",
+    "number": 4,
+    "reference": "Matthew 6:4",
+    "digest": "0150a25bf71058a2ffb5fc477ddc59ad7855cba7c7d0a337c25989f8bb4685e9",
+    "source": "https://ebible.org/grcsbl/MAT06.htm#V4"
+  },
+  {
+    "receipt": "grcsbl:2-corinthians-9-5-7",
+    "number": 5,
+    "reference": "2 Corinthians 9:5",
+    "digest": "e78a96e52610f1ec97738bf9a821ceefdced636fd1e4d710a3fa27c1e464f3e4",
+    "source": "https://ebible.org/grcsbl/2CO09.htm#V5"
+  },
+  {
+    "receipt": "grcsbl:2-corinthians-9-5-7",
+    "number": 6,
+    "reference": "2 Corinthians 9:6",
+    "digest": "a98aa697cfde17061e204063241eb09c0fb4ecb79a13a4eb64540a61c12c63ac",
+    "source": "https://ebible.org/grcsbl/2CO09.htm#V6"
+  },
+  {
+    "receipt": "grcsbl:2-corinthians-9-5-7",
+    "number": 7,
+    "reference": "2 Corinthians 9:7",
+    "digest": "e9361adbff63a9a6e2153a732f3f6b63478d51df0f952083b7c52c2c90a42238",
+    "source": "https://ebible.org/grcsbl/2CO09.htm#V7"
+  },
+  {
+    "receipt": "itani-god:quran-2-177",
+    "number": 177,
+    "reference": "Qur’an 2:177",
+    "digest": "ae20a6dfff4192f8b2c9dcfaa1d24483707fd83a84b0ad0b384bff1ab3df8929",
+    "source": "https://clearquran.com/002.html#:~:text=Righteousness%20does%20not%20consist%20of%20turning%20your%20faces"
+  },
+  {
+    "receipt": "itani-god:quran-2-264",
+    "number": 264,
+    "reference": "Qur’an 2:264",
+    "digest": "a170a050fb090a84ef50bbbf22525758a0830f0864cc7292b787708ad80f7b8b",
+    "source": "https://clearquran.com/002.html#:~:text=Do%20not%20nullify%20your%20charitable%20deeds"
+  },
+  {
+    "receipt": "itani-god:quran-2-271",
+    "number": 271,
+    "reference": "Qur’an 2:271",
+    "digest": "d3f751e634df13897199b68af179b14d7a21084ff58385e37e296059e5ed2efb",
+    "source": "https://clearquran.com/002.html#:~:text=If%20you%20give%20charity%20openly"
+  },
+  {
+    "receipt": "itani-god:quran-9-60",
+    "number": 60,
+    "reference": "Qur’an 9:60",
+    "digest": "d12cefdf431aa43ab86c09c5367feaa61e4aadb866fe8fceb3cab28eb21680fe",
+    "source": "https://clearquran.com/009.html#:~:text=Charities%20are%20for%20the%20poor"
+  },
+  {
+    "receipt": "itani-allah:quran-2-177",
+    "number": 177,
+    "reference": "Qur’an 2:177",
+    "digest": "b883356c375f626d71669b4720823a5943c1fa2af93126eab0485a510be82759",
+    "source": "https://d.clearquran.com/text/clearquran-allah-edition.pdf#page=46"
+  },
+  {
+    "receipt": "itani-allah:quran-2-264",
+    "number": 264,
+    "reference": "Qur’an 2:264",
+    "digest": "fb2eb738216c096ad60256449c408f7ca2d914d72dd9106e0d6bf023f7b4687f",
+    "source": "https://d.clearquran.com/text/clearquran-allah-edition.pdf#page=72"
+  },
+  {
+    "receipt": "itani-allah:quran-2-271",
+    "number": 271,
+    "reference": "Qur’an 2:271",
+    "digest": "2359ca0b90430ebe86a5da43393bc6907ba58b022c85bcb8d70afb9b33216705",
+    "source": "https://d.clearquran.com/text/clearquran-allah-edition.pdf#page=73"
+  },
+  {
+    "receipt": "itani-allah:quran-9-60",
+    "number": 60,
+    "reference": "Qur’an 9:60",
+    "digest": "5d309756a5f1c843d8f5192ed66a0e6a792d21d0fd249bfc2cb5461b13acbe1a",
+    "source": "https://d.clearquran.com/text/clearquran-allah-edition.pdf#page=292"
+  },
+  {
+    "receipt": "rowwad:quran-2-177",
+    "number": 177,
+    "reference": "Qur’an 2:177",
+    "digest": "eadec90eb6d0c564add1fd0a4c306b6a1ccff770006f4057b17d39598a64f20d",
+    "source": "https://quranenc.com/en/browse/english_rwwad/2/177"
+  },
+  {
+    "receipt": "rowwad:quran-2-264",
+    "number": 264,
+    "reference": "Qur’an 2:264",
+    "digest": "be715f0bf08289adbb43bbeb4588fda3af215d182a05b593ec566cb5445990c9",
+    "source": "https://quranenc.com/en/browse/english_rwwad/2/264"
+  },
+  {
+    "receipt": "rowwad:quran-2-271",
+    "number": 271,
+    "reference": "Qur’an 2:271",
+    "digest": "0f19c7077835063361adfa9734fdb9098436ff21ef08c79d66b7758dfad751d5",
+    "source": "https://quranenc.com/en/browse/english_rwwad/2/271"
+  },
+  {
+    "receipt": "rowwad:quran-9-60",
+    "number": 60,
+    "reference": "Qur’an 9:60",
+    "digest": "f2e49236e7429f030bf3ce09e1747d1631ac53d04b0843d2393bb4f0c57fed48",
+    "source": "https://quranenc.com/en/browse/english_rwwad/9/60"
+  },
+  {
+    "receipt": "hafs:quran-2-177",
+    "number": 177,
+    "reference": "Qur’an 2:177",
+    "digest": "a17e5f11345ba2687aefd76698e8ad3fc5af77e37def40f3b0bce0222bf76a1b",
+    "source": "https://tanzil.net/#2:177"
+  },
+  {
+    "receipt": "hafs:quran-2-264",
+    "number": 264,
+    "reference": "Qur’an 2:264",
+    "digest": "02e5a1655a41473fdf324a8980df1ed870c6357e91cca8df46aaa99f507bf98b",
+    "source": "https://tanzil.net/#2:264"
+  },
+  {
+    "receipt": "hafs:quran-2-271",
+    "number": 271,
+    "reference": "Qur’an 2:271",
+    "digest": "bad83db34bee0bf2e8e4beaf10b8b4ce2a848de0700d59335556a8763c6f6975",
+    "source": "https://tanzil.net/#2:271"
+  },
+  {
+    "receipt": "hafs:quran-9-60",
+    "number": 60,
+    "reference": "Qur’an 9:60",
+    "digest": "1324f3d78dc9237b71dff139a9a3e0f1aabd38fce415938d5473f73170aff22f",
+    "source": "https://tanzil.net/#9:60"
+  },
+  {
+    "receipt": "warsh:quran-2-177",
+    "number": 176,
+    "reference": "Qur’an 2:176",
+    "digest": "ccb76bb840490f44ae0f3818d391c2fd6bae6c40d98d93048e48ca55a7b95033",
+    "source": "https://pdf.quran.ws/pdfs/warsh/page/quran-warsh-page-27.pdf"
+  },
+  {
+    "receipt": "warsh:quran-2-264",
+    "number": 263,
+    "reference": "Qur’an 2:263",
+    "digest": "5299d14b6bff316cce392598183b3cbd14adcc60eaabd74f07a2fe9ed0e2eaf9",
+    "source": "https://pdf.quran.ws/pdfs/warsh/page/quran-warsh-page-44.pdf"
+  },
+  {
+    "receipt": "warsh:quran-2-271",
+    "number": 270,
+    "reference": "Qur’an 2:270",
+    "digest": "a5e242edc265f27758f90493e7c36415b38b7b3fcf9236e56c70c31d3bcd8302",
+    "source": "https://pdf.quran.ws/pdfs/warsh/page/quran-warsh-page-46.pdf"
+  },
+  {
+    "receipt": "warsh:quran-9-60",
+    "number": 60,
+    "reference": "Qur’an 9:60",
+    "digest": "4240fade318bba4db2609b48cc6f894354f4c74f3b86276900431e62e2501865",
+    "source": "https://pdf.quran.ws/pdfs/warsh/page/quran-warsh-page-196.pdf"
+  }
+]

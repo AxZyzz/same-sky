@@ -1,0 +1,62 @@
+{
+  "id": "charity",
+  "title": "Charity",
+  "corpora": [
+    { "id": "old-testament", "label": "Old Testament", "color": "#e8b977" },
+    { "id": "new-testament", "label": "New Testament", "color": "#9aafff" },
+    { "id": "quran", "label": "Qur’an", "color": "#59e2bc" }
+  ],
+  "passages": [
+    { "id": "deuteronomy-15-7-11", "corpus": "old-testament", "code": "DEU", "book": "Deuteronomy", "chapter": 15, "start": 7, "end": 11 },
+    { "id": "deuteronomy-14-28-29", "corpus": "old-testament", "code": "DEU", "book": "Deuteronomy", "chapter": 14, "start": 28, "end": 29 },
+    { "id": "matthew-6-1-2", "corpus": "new-testament", "code": "MAT", "book": "Matthew", "chapter": 6, "start": 1, "end": 2 },
+    { "id": "matthew-6-3-4", "corpus": "new-testament", "code": "MAT", "book": "Matthew", "chapter": 6, "start": 3, "end": 4 },
+    { "id": "2-corinthians-9-5-7", "corpus": "new-testament", "code": "2CO", "book": "2 Corinthians", "chapter": 9, "start": 5, "end": 7 },
+    { "id": "quran-2-177", "corpus": "quran", "book": "Al-Baqarah", "chapter": 2, "start": 177, "end": 177 },
+    { "id": "quran-2-264", "corpus": "quran", "book": "Al-Baqarah", "chapter": 2, "start": 264, "end": 264 },
+    { "id": "quran-2-271", "corpus": "quran", "book": "Al-Baqarah", "chapter": 2, "start": 271, "end": 271 },
+    { "id": "quran-9-60", "corpus": "quran", "book": "At-Tawbah", "chapter": 9, "start": 60, "end": 60 }
+  ],
+  "comparisons": [
+    {
+      "id": "giving-to-those-in-need", "title": "Giving to those in need", "kind": "shared",
+      "description": "Both passages feature giving to people in need. Deuteronomy gives an instruction within its laws on debt release. Al-Baqarah includes generosity in a description of righteousness.",
+      "sides": [
+        { "passage": "deuteronomy-15-7-11", "predicate": "prescribes", "claim": "Commands openhanded giving to the poor in the land, even when the year of debt release is near.", "verses": [7, 8, 9, 11] },
+        { "passage": "quran-2-177", "predicate": "describes", "claim": "Lists giving cherished wealth to people in need among the marks of righteousness and separately mentions obligatory giving.", "verses": [177] }
+      ]
+    },
+    {
+      "id": "giving-for-show", "title": "Giving for show", "kind": "shared",
+      "description": "Both passages warn against charitable giving for public recognition. Al-Baqarah also addresses how donors treat recipients after giving.",
+      "sides": [
+        { "passage": "matthew-6-1-2", "predicate": "warnsAgainst", "claim": "Warns against giving in order to receive praise from others.", "verses": [1, 2] },
+        { "passage": "quran-2-264", "predicate": "warnsAgainst", "claim": "Warns against spoiling gifts with reminders or hurtful words, and gives the example of a person who spends for show.", "verses": [264] }
+      ]
+    },
+    {
+      "id": "public-and-private-giving", "title": "Public and private giving", "kind": "difference",
+      "description": "Matthew emphasizes giving in secret. Al-Baqarah explicitly calls open charity good and gives preference to private giving to the needy.",
+      "sides": [
+        { "passage": "matthew-6-3-4", "predicate": "commends", "claim": "Commends giving in secret using the image of the left hand and the right hand.", "verses": [3, 4] },
+        { "passage": "quran-2-271", "predicate": "commends", "claim": "Calls open giving good and says private giving to the needy is better.", "verses": [271] }
+      ]
+    },
+    {
+      "id": "recipients-of-prescribed-giving", "title": "Who receives prescribed giving", "kind": "difference",
+      "description": "Both passages name recipients for a prescribed contribution. Each gives its own list within a distinct practice.",
+      "sides": [
+        { "passage": "deuteronomy-14-28-29", "predicate": "prescribes", "claim": "Directs the third-year tithe to support Levites, resident foreigners, the fatherless, and widows in the towns.", "verses": [28, 29] },
+        { "passage": "quran-9-60", "predicate": "prescribes", "claim": "Names recipients of prescribed alms, including the poor, debtors, and travellers in need.", "verses": [60] }
+      ]
+    },
+    {
+      "id": "willingness-and-obligation", "title": "Willingness and obligation", "kind": "difference",
+      "description": "Paul’s appeal concerns a promised collection. At-Tawbah concerns how prescribed alms are allocated. Each claim belongs to the practice described in its passage.",
+      "sides": [
+        { "passage": "2-corinthians-9-5-7", "predicate": "commends", "claim": "Encourages people to give willingly in the collection Paul is arranging.", "verses": [5, 7] },
+        { "passage": "quran-9-60", "predicate": "prescribes", "claim": "Presents the allocation of prescribed alms as an obligation from God.", "verses": [60] }
+      ]
+    }
+  ]
+}

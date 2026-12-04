@@ -1,0 +1,14 @@
+[
+  {
+    "id": "proposed-allusion-matthew-6-quran-2-271",
+    "predicate": "historicalAllusion",
+    "basis": "inferred",
+    "status": "pending",
+    "proposal": "The parallel on private giving may reflect a historical allusion.",
+    "relatedPassages": [
+      { "reference": "Matthew 6:3–4", "url": "https://ebible.org/engwebp/MAT06.htm#V3" },
+      { "reference": "Qur’an 2:271", "url": "https://quran.com/en/al-baqarah/271" }
+    ],
+    "requiredEvidence": "A reviewer should look for historical evidence of transmission or a published textual argument specific to these verses. The shared subject alone is insufficient."
+  }
+]
