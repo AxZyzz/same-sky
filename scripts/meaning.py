@@ -47,18 +47,24 @@ def embed_texts(texts):
 
 
 def embeddings(records):
-    """Vectors for every verse, cached by a digest of the verse text."""
-    digest = sha256('\n'.join(row.text for row in records).encode('utf-8')).hexdigest()[:16]
-    path = CACHE / f'embeddings-{digest}.npy'
-    if path.exists():
-        return np.load(path).astype(np.float32)
-    vectors = embed_texts([row.text for row in records])
-    CACHE.mkdir(parents=True, exist_ok=True)
-    np.save(path, vectors.astype(np.float16))
+    """Vectors for every verse. Each text is cached separately, keyed by a digest of its verse text."""
+    vectors = np.zeros((len(records), 384), dtype=np.float32)
+    for world in sorted({row.corpus for row in records}):
+        indexes = [index for index, row in enumerate(records) if row.corpus == world]
+        digest = sha256(chr(10).join(records[index].text for index in indexes).encode('utf-8')).hexdigest()[:16]
+        path = CACHE / f'embeddings-{world}-{digest}.npy'
+        if path.exists():
+            vectors[indexes] = np.load(path).astype(np.float32)
+            continue
+        print(f'Embedding {len(indexes):,} verses of {world}…', file=sys.stderr, flush=True)
+        fresh = embed_texts([records[index].text for index in indexes])
+        CACHE.mkdir(parents=True, exist_ok=True)
+        np.save(path, fresh.astype(np.float16))
+        vectors[indexes] = fresh
     return vectors
 
 
-def meaning_links(records, vectors, across=3, within=2, threshold=0.65, neighbourhood=4, chunk=1500):
+def meaning_links(records, vectors, across=10, within=6, threshold=0.65, neighbourhood=4, chunk=1500):
     """Pairs of verses whose meaning is close.
 
     For each verse keep its best `across` neighbours in every other text and best `within` in its own text

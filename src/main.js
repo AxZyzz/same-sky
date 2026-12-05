@@ -6,6 +6,7 @@ import {
   searchEntities, searchVerses, sourceLink, verseRef, verseText, verseWorld,
 } from './data.js';
 import { clear, debounce, el, highlight, highlightTerms, snippet } from './util.js';
+import { connectionMap, countMatrix } from './map.js';
 
 const $ = (id) => document.getElementById(id);
 const app = {
@@ -130,7 +131,8 @@ async function openChapter(chapter) {
     el('div', {},
       el('p', { class: 'eyebrow' }, WORLD_NAMES[chapter.world]),
       el('h1', {}, chapterTitle),
-      chapter.world === 'q' ? el('p', { class: 'muted' }, `Chapter ${chapter.number}`) : null),
+      chapter.world === 'q' ? el('p', { class: 'muted' }, `Chapter ${chapter.number}`) : null,
+      el('p', { class: 'muted chapter-links' }, chapterSummary(app.rows))),
     el('div', { class: 'pager' },
       el('button', { disabled: !previous, onClick: () => go(`#/v/${previous.start}`), 'aria-label': 'Previous chapter' }, '←'),
       el('button', { disabled: !next, onClick: () => go(`#/v/${next.start}`), 'aria-label': 'Next chapter' }, '→'))));
@@ -155,6 +157,15 @@ async function openChapter(chapter) {
   }
   reader.append(list);
   reader.scrollTop = 0;
+}
+
+function chapterSummary(rows) {
+  const counts = { ot: 0, nt: 0, q: 0 };
+  let total = 0;
+  for (const row of rows) {
+    for (const link of row.links) { counts[verseWorld(link[0])] += 1; total += 1; }
+  }
+  return `${total.toLocaleString()} connections · ${['ot', 'nt', 'q'].map((world) => `${WORLD_SHORT[world]} ${counts[world].toLocaleString()}`).join(' · ')}`;
 }
 
 async function showVerse(id) {
@@ -185,8 +196,11 @@ function renderVerseInspector(row) {
     el('p', { class: 'eyebrow', style: `color:${WORLD_COLORS[row.world]}` }, WORLD_NAMES[row.world]),
     el('h2', {}, row.ref),
     el('blockquote', { class: 'focus-text' }, row.text),
-    el('p', { class: 'source' }, `Source: PDF page ${row.pages.join(', ')} · `,
-      el('a', { href: sourceLink(row.world, row.pages[0]), target: '_blank', rel: 'noopener' }, 'open the page')));
+    row.world === 'q'
+      ? el('p', { class: 'source' }, 'Source: Pickthall translation, text from Tanzil · ',
+        el('a', { href: `https://quran.com/${row.chapter}/${row.verse}`, target: '_blank', rel: 'noopener' }, 'read on quran.com'))
+      : el('p', { class: 'source' }, `Source: PDF page ${row.pages.join(', ')} · `,
+        el('a', { href: sourceLink(row.world, row.pages[0]), target: '_blank', rel: 'noopener' }, 'open the page')));
   if (row.review) {
     inspector.append(el('p', { class: 'notice' }, 'This verse came from a scanned page and its text may contain reading errors. Check it against the PDF before quoting it.'));
   }
@@ -202,13 +216,30 @@ function renderVerseInspector(row) {
     inspector.append(el('h3', {}, 'Topics'), el('div', { class: 'chips' },
       row.topics.map(([id, proof]) => el('span', { class: 'chip static', title: `Matched “${proof}”` }, topics.get(id)?.name ?? id))));
   }
+  const everything = parseLinks(row);
+  if (everything.length) {
+    inspector.append(el('h3', {}, 'Connection map'), connectionMap(row, everything, (id) => go(`#/v/${id}`)),
+      el('h3', {}, 'At a glance'), countMatrix(everything));
+  }
   inspector.append(linksSection(row));
+}
+
+function parseLinks(row) {
+  return row.links.map(([id, kind, reason, own, other]) => ({ id, kind, reason, own, other, world: verseWorld(id) }));
+}
+
+// Votes (cross-references) or similarity score (meaning) lets the strongest of one kind come first.
+function strength(link) {
+  const votes = /supported by (\d+) user votes/.exec(link.reason);
+  if (votes) return Number(votes[1]);
+  const score = /scores these passages ([\d.]+) similar/.exec(link.reason);
+  return score ? Number(score[1]) : 0;
 }
 
 function linksSection(row) {
   const section = el('section', { class: 'links' });
   const filter = app.linkFilter;
-  const all = row.links.map(([id, kind, reason, own, other]) => ({ id, kind, reason, own, other, world: verseWorld(id) }));
+  const all = parseLinks(row);
   section.append(el('h3', {}, `Connections · ${all.length.toLocaleString()}`));
   if (!all.length) {
     section.append(el('p', { class: 'muted' }, 'No connections found for this verse yet.'));
@@ -234,13 +265,15 @@ function linksSection(row) {
 
   const shown = all
     .filter((link) => (filter.world === 'all' || link.world === filter.world) && (filter.kind === 'all' || link.kind === filter.kind))
-    .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || (a.world === row.world) - (b.world === row.world) || a.id - b.id);
+    .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || strength(b) - strength(a) || (a.world === row.world) - (b.world === row.world) || a.id - b.id);
   const list = el('div', { class: 'link-list' });
   shown.slice(0, filter.shown).forEach((link) => list.append(linkCard(row, link)));
   section.append(list);
   if (shown.length > filter.shown) {
-    section.append(el('button', { class: 'more', onClick: () => { filter.shown += 40; rerender(); } },
-      `Show ${Math.min(40, shown.length - filter.shown)} more of ${shown.length - filter.shown}`));
+    section.append(el('div', { class: 'more-row' },
+      el('button', { class: 'more', onClick: () => { filter.shown += 40; rerender(); } },
+        `Show ${Math.min(40, shown.length - filter.shown)} more (${shown.length - filter.shown} left)`),
+      el('button', { class: 'more', onClick: () => { filter.shown = shown.length; rerender(); } }, `Show all ${shown.length}`)));
   }
   if (!shown.length) list.append(el('p', { class: 'muted' }, 'Nothing matches this filter.'));
   return section;

@@ -191,3 +191,21 @@ select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid va
   .verse .text { font-size: 16px; }
   .graph-panel { width: calc(100% - 32px); }
 }
+
+/* ---- connection map ---- */
+.map-figure { margin: 0 0 4px; }
+.map { width: 100%; height: auto; display: block; background: radial-gradient(circle, rgba(255,255,255,0.04), transparent 70%); border-radius: 14px; }
+.map-ring { fill: none; stroke: rgba(255, 255, 255, 0.07); }
+.map-spoke { stroke: rgba(255, 255, 255, 0.07); }
+.map-label { font: 600 11px var(--sans); }
+.map-dot { cursor: pointer; opacity: 0.85; transition: r 0.1s; }
+.map-dot:hover, .map-dot:focus-visible { opacity: 1; stroke: #fff; stroke-width: 1.5; outline: none; }
+.map-figure figcaption { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.map-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0; margin: 6px 0 0; font-size: 11.5px; color: var(--muted); }
+.matrix { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.matrix th { text-align: right; font-weight: 600; padding: 3px 6px; }
+.matrix th:first-child, .matrix td:first-child { text-align: left; }
+.matrix td { text-align: right; padding: 4px 6px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.matrix td.zero { color: var(--muted); opacity: 0.5; }
+.more-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.chapter-links { margin: 4px 0 0; font-size: 12.5px; }

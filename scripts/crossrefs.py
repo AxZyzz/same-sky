@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'data' / 'external' / 'cross_references.txt'
-MIN_VOTES = 10
+MIN_VOTES = 5
 ATTRIBUTION = 'Cross-references from OpenBible.info, licensed CC-BY.'
 
 BOOKS = {

@@ -1,5 +1,5 @@
 {
-  "note": "Editorial lexicon for the entity layer. Surface forms listed under aliases are the same name in a different spelling (KJV vs Sher Ali). Identities that rest on later tradition live in proposedIdentities and are never merged automatically.",
+  "note": "Editorial lexicon for the entity layer. Surface forms listed under aliases are the same name in a different spelling (KJV vs Pickthall). Identities that rest on later tradition live in proposedIdentities and are never merged automatically.",
   "aliases": {
     "Abram": "Abraham",
     "Sarai": "Sarah",
@@ -48,17 +48,23 @@
     "Egypt’s": "Egypt"
   },
   "deny": [
+    "Absolute",
+    "Admonishment",
     "Ah",
     "Aijeleth",
     "Alliih",
     "Amen",
     "Appreciating",
     "Arabic",
+    "Aware",
     "Beer",
+    "Beneficent",
     "Benignant",
     "Bestower",
     "Beth",
+    "Clement",
     "Compassionate",
+    "Creator",
     "Destiny",
     "Effacer",
     "Emigrants",
@@ -66,6 +72,7 @@
     "Forgiving",
     "Gittith",
     "Hallelujah",
+    "Hearer",
     "Hereafter",
     "Higgaion",
     "Ia",
@@ -77,7 +84,9 @@
     "Jeduthun",
     "Knower",
     "Lam",
+    "Lecture",
     "Mahalath",
+    "Makka",
     "Maschil",
     "Messen",
     "Mfm",
@@ -101,6 +110,7 @@
     "Qur",
     "Ra",
     "Refugees",
+    "Responsive",
     "Sela",
     "Selah",
     "Sheminith",
@@ -109,12 +119,17 @@
     "Siili",
     "Siirah",
     "Sovereign",
+    "Sovereignty",
     "Subsisting",
+    "Subtile",
     "Summoner",
     "Surah",
     "Sustaining",
+    "Transcendent",
+    "Trustee",
     "Warner",
     "Warners",
+    "Worlds",
     "Zakat"
   ],
   "include": [
@@ -269,20 +284,6 @@
   "proposedIdentities": [
     {
       "names": [
-        "Talut",
-        "Saul"
-      ],
-      "reason": "Later tradition identifies the Qur’anic Talut with the biblical King Saul. The Sher Ali text names Talut, not Saul."
-    },
-    {
-      "names": [
-        "Jalut",
-        "Goliath"
-      ],
-      "reason": "Later tradition identifies the Qur’anic Jalut with the biblical Goliath."
-    },
-    {
-      "names": [
         "Idris",
         "Enoch"
       ],
@@ -290,17 +291,24 @@
     },
     {
       "names": [
-        "Shu'aib",
+        "Shu'eyb",
         "Jethro"
       ],
-      "reason": "Later tradition identifies Shu’aib with Jethro, priest of Midian."
+      "reason": "Later tradition identifies Shu’eyb (Shuaib) with Jethro, priest of Midian."
     },
     {
       "names": [
-        "Dhul",
+        "Dhu'l-Kifl",
         "Ezekiel"
       ],
-      "reason": "Dhul-Kifl is variously identified with Ezekiel, Elijah or Obadiah in tradition; no single identification is established."
+      "reason": "Dhu’l-Kifl is variously identified with Ezekiel, Elijah or Obadiah in tradition; no single identification is established."
+    },
+    {
+      "names": [
+        "Samiri",
+        "Aaron's calf-maker"
+      ],
+      "reason": "The Qur’an’s Samiri (the Samaritan) who makes the calf has no named counterpart in the Exodus account, where Aaron is told to make it. The accounts differ and no identity is claimed."
     }
   ],
   "tribes": [

@@ -1,6 +1,6 @@
 # Scripture Atlas
 
-A verse-cited comparative graph of the Old Testament (KJV), the New Testament (KJV) and the Qur’an (Sher Ali translation). The repo holds the data pipeline and a browser app that reads its output.
+A verse-cited comparative graph of the Old Testament (KJV), the New Testament (KJV) and the Qur’an (Marmaduke Pickthall’s 1930 translation, public domain). The repo holds the data pipeline and a browser app that reads its output.
 
 ## Run the app
 
@@ -11,9 +11,9 @@ npm run dev          # http://localhost:5190
 npm run build        # static site in dist/
 ```
 
-The app has three parts. **Read** browses the three texts by book and chapter; selecting a verse lists every connection grouped by text and kind, with the quoted words highlighted and a link to the PDF page. **Search** takes words, names or a reference such as `john 3:16` (press `/` to focus it). **Names graph** is a 3D map of about 770 names; click one to read its verses in each text. Links are shareable: `#/v/<verse id>`, `#/e/<name>` and `#/g/<name>`.
+The app has three parts. **Read** browses the three texts by book and chapter; selecting a verse lists every connection grouped by text and kind, with the quoted words highlighted, a map of all its connections, and a link to the source page (PDF page for the KJV, quran.com for the Qur’an). **Search** takes words, names or a reference such as `john 3:16` (press `/` to focus it). **Names graph** is a 3D map of about 770 names; click one to read its verses in each text. Links are shareable: `#/v/<verse id>`, `#/e/<name>` and `#/g/<name>`.
 
-`dist/` contains copies of the source PDFs (`public/sources/`) and the full extracted text. Check the Sher Ali translation's copyright before publishing it.
+`dist/` contains the KJV PDFs (public domain) and the full extracted text of all three books, all of which are public domain, so it can be published. Keep the Tanzil notice below with the Qur’an text.
 
 ## Build the data
 
@@ -21,9 +21,9 @@ The app has three parts. **Read** browses the three texts by book and chapter; s
 npm run data:build
 ```
 
-This runs `python scripts/build_worlds.py ..` and expects `KJVold.pdf`, `KJVnew.pdf` and `Holy-Quran-English.pdf` in the parent folder. It needs Python with `pymupdf`. Three downloaded files are git-ignored and must be in place before a build:
+This runs `python scripts/build_worlds.py ..` and expects `KJVold.pdf` and `KJVnew.pdf` (public-domain KJV PDFs) in the parent folder. It needs Python with `pymupdf`, `numpy`, `onnxruntime` and `tokenizers`. Downloaded files are git-ignored and must be in place before a build:
 
-- `scripts/tessdata/eng.traineddata`: Tesseract English model, lets the Qur’an extractor repair unreadable verse numbers.
+- `data/external/quran-pickthall.json`: `https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/eng-mohammedmarmadu.json` (about 1.4 MB), Pickthall’s translation as served by the open quran-api project; the text is the Tanzil edition.
 - `data/external/cross_references.txt`: unzip `https://a.openbible.info/data/cross-references.zip` (about 2 MB).
 - `scripts/models/model.onnx` and `tokenizer.json`: from Hugging Face `sentence-transformers/all-MiniLM-L6-v2` (`onnx/model.onnx`, about 90 MB, and `tokenizer.json`).
 
@@ -32,13 +32,13 @@ The first build embeds every verse (about 10 minutes) and caches the vectors in 
 | Script | Does |
 |--------|------|
 | `ingest_kjv.py` | Extracts 31,102 KJV verses with PDF page evidence and checks book, chapter and verse counts. |
-| `ingest_quran.py` | Extracts 6,348 Sher Ali verses from the scanned PDF. Recovers verse numbers lost to scan errors by sentence boundary, by OCR of the affected pages, and by five documented manual splits. Verses repaired this way carry a `flags` entry. |
+| `ingest_quran.py` | Loads the 6,236 Pickthall verses (114 chapters) and checks the counts. |
 | `crossrefs.py` | Loads the OpenBible.info cross-references (CC-BY) and keeps pairs with 10 or more votes: about 40,000 OT and NT pairs. |
 | `meaning.py` | Embeds every verse with a sentence model and links verses whose meaning is close (cosine 0.65 or higher). |
 | `connections.py` | Finds people, places and groups, and links verses across texts that share names or distinctive vocabulary. |
 | `build_worlds.py` | Combines everything, adds the curated links and writes the browser pack, the Obsidian vault and the audit. |
 
-Numbering in the Qur’an follows the printed Sher Ali edition, which numbers the opening formula as verse 1 (so 2:256 here is Ḥafṣ 2:255).
+Qur’an verses use the standard Ḥafṣ numbering (2:255 is Ayat al-Kursi). Pickthall wrote in an archaic register close to the KJV (“Lo!”, “ye”, “unto”), which helps wording matches but means the meaning model and shared-word links should still be read with both verses open.
 
 ## Output
 
@@ -68,4 +68,4 @@ Names are matched by spelling. A name shared by several people (John, Joseph, Ma
 
 ## Credits
 
-Cross-references from [OpenBible.info](https://www.openbible.info/labs/cross-references/), licensed CC-BY. Sentence model: `all-MiniLM-L6-v2` by sentence-transformers.
+Qur’an text: translation by Marmaduke Pickthall (1930), from the Tanzil Project (https://tanzil.net), served by [quran-api](https://github.com/fawazahmed0/quran-api). Tanzil’s terms ask that the text is not altered and that Tanzil is credited. KJV text from the public-domain PDFs of Tri-County Church of Christ (christistheway.com). Cross-references from [OpenBible.info](https://www.openbible.info/labs/cross-references/), licensed CC-BY. Sentence model: `all-MiniLM-L6-v2` by sentence-transformers.

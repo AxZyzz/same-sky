@@ -207,7 +207,7 @@ class Entities:
             frequency.update(found.keys())
         return words, frequency
 
-    def cross_links(self, per_verse=5, rare_limit=120, entity_limit=1500, vocabulary_floor=13.0):
+    def cross_links(self, per_verse=25, rare_limit=120, entity_limit=1500, vocabulary_floor=13.0):
         """Link verses of different texts that share names or distinctive vocabulary."""
         count = sum(1 for row in self.records if not row.needs_review)
         words, frequency = self.vocabulary()

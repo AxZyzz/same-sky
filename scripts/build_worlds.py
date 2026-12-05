@@ -25,7 +25,8 @@ VAULT = ROOT / 'vault'
 WORLDS = {
     'ot': {'name': 'Old Testament', 'edition': 'King James Version', 'file': 'KJVold.pdf', 'color': '#ffba6b'},
     'nt': {'name': 'New Testament', 'edition': 'King James Version', 'file': 'KJVnew.pdf', 'color': '#a2adff'},
-    'q': {'name': 'Qur’an', 'edition': 'English translation by Maulawi Sher Ali', 'file': 'Holy-Quran-English.pdf', 'color': '#63e6c9'},
+    'q': {'name': 'Qur’an', 'edition': 'English translation by Marmaduke Pickthall (1930)', 'file': 'quran-pickthall.json',
+          'color': '#63e6c9', 'text': True},
 }
 RELATIONS = {
     'quotation': 'Quotation', 'shared_event': 'Shared event', 'shared_teaching': 'Shared teaching',
@@ -105,6 +106,15 @@ class Verse:
     def source(self):
         return WORLDS[self.corpus]['file']
 
+    def citation(self):
+        if self.corpus == 'q':
+            return 'Pickthall translation, text from Tanzil'
+        return f'{self.source()}, PDF page {", ".join(map(str, self.pages))}'
+
+    @property
+    def has_pages(self):
+        return bool(self.pages)
+
 
 @dataclass
 class Edge:
@@ -135,6 +145,10 @@ def tokenize(verse):
     verse.offsets = [match.span() for match in spans]
 
 
+def source_path(directory, spec):
+    return ROOT / 'data' / 'external' / spec['file'] if spec.get('text') else directory / spec['file']
+
+
 def source_digest(path):
     digest = sha256()
     with path.open('rb') as file:
@@ -148,8 +162,6 @@ def import_books(directory):
     audits = []
     for script in ('ingest_kjv.py', 'ingest_quran.py'):
         command = [sys.executable, str(ROOT / 'scripts' / script), str(directory)]
-        if script == 'ingest_quran.py' and (ROOT / 'scripts' / 'tessdata' / 'eng.traineddata').exists():
-            command += ['--tessdata', str(ROOT / 'scripts' / 'tessdata')]  # Repairs unreadable verse numbers.
         result = subprocess.run(command, check=True, capture_output=True, encoding='utf-8')
         data = json.loads(result.stdout)
         combined.extend(data['verses'])
@@ -162,9 +174,9 @@ def import_books(directory):
         raw_flags = row.get('flags') or []
         flags = [str(value) for value in (raw_flags if isinstance(raw_flags, list) else [raw_flags])]
         record = Verse(number, row['corpus'], row['book'], int(row['chapter']), int(row['verse']),
-                       key_text(row['text']), sorted({int(n) for n in row['pages']}),
+                       key_text(row['text']), sorted({int(n) for n in row.get('pages', [])}),
                        bool(row.get('needs_review') or row.get('review_required') or flags), flags)
-        assert record.text and record.pages and record.corpus in WORLDS, f'Incomplete verse at {number}'
+        assert record.text and (record.pages or record.corpus == 'q') and record.corpus in WORLDS, f'Incomplete verse at {number}'
         assert record.stable_id not in seen, f'Duplicate verse {record.stable_id}'
         seen.add(record.stable_id)
         previous = last_book.get(record.book_id)
@@ -262,7 +274,9 @@ def curated_edges(records):
         left_quote, right_quote = key_text(item['fromQuote']), key_text(item['toQuote'])
         valid = left and right and left is not right and left_quote and right_quote and item['kind'] in RELATIONS
         valid = valid and left_quote in left.text and right_quote in right.text
-        valid = valid and item['fromPage'] in left.pages and item['toPage'] in right.pages
+        for side, row in (('from', left), ('to', right)):
+            if valid and row.corpus != 'q':
+                valid = item.get(f'{side}Page') in row.pages
         if not valid:
             pending.append({'status': 'pending', 'basis': 'requires exact source match', **item})
             continue
@@ -349,9 +363,9 @@ def wikilink(verse):
 
 def verse_markdown(verse, records, topics, entities):
     metadata = {'id': verse.stable_id, 'aliases': [verse.ref], 'world': WORLDS[verse.corpus]['name'],
-                'source': verse.source(), 'pages': verse.pages, 'needs_review': verse.needs_review}
+                'source': verse.citation(), 'pages': verse.pages, 'needs_review': verse.needs_review}
     lines = ['---', json.dumps(metadata, ensure_ascii=False), '---', '', f'# {verse.ref}', '', verse.text,
-             '', f'Source · {verse.source()}, PDF page {", ".join(map(str, verse.pages))}.']
+             '', f'Source · {verse.citation()}.']
     if verse.needs_review:
         lines.extend(['', '> Verify this OCR text against the PDF before citing it.'])
     if verse.matches:
@@ -374,7 +388,7 @@ def verse_markdown(verse, records, topics, entities):
             other, from_quote, to_quote = edge.oriented(verse)
             quotes = f' “{from_quote}” ↔ “{to_quote}”' if from_quote else ''
             lines.append(f'- {wikilink(other)} · **{RELATIONS[edge.kind]}**. {edge.reason}{quotes} '
-                         f'({other.source()}, PDF page {other.pages[0]}).')
+                         f'({other.citation()}).')
     return '\n'.join(lines) + '\n'
 
 
@@ -495,7 +509,7 @@ def browser_pack(records, edges, definitions, audits, directory, entities):
                        'sentenceCount': sum(sum(1 for match in SENTENCE.finditer(row.text) if WORD.search(match.group())) for row in world_verses),
                        'internalCount': sum(1 for edge in edges if edge.scope == 'within' and edge.left.corpus == world),
                        'reviewCount': sum(row.needs_review for row in world_verses), 'examples': samples[:12],
-                       'digest': source_digest(directory / spec['file'])})
+                       'digest': source_digest(source_path(directory, spec))})
 
     cross = [
         {'from': e.left.number, 'to': e.right.number, 'kind': e.kind, 'reason': e.reason,
@@ -543,7 +557,8 @@ def main():
     sources = ROOT / 'public' / 'sources'
     sources.mkdir(parents=True, exist_ok=True)
     for spec in WORLDS.values():
-        shutil.copyfile(directory / spec['file'], sources / spec['file'])
+        if not spec.get('text'):  # The KJV PDFs are public domain; the Qur'an text is already in the data pack.
+            shutil.copyfile(source_path(directory, spec), sources / spec['file'])
     print(f'Wrote {len(records):,} verses, {len(edges):,} evidence-linked pairs, '
           f'{manifest["crossCount"]:,} cross-text pairs and {len(pending):,} proposed links for review.')
 
