@@ -69,3 +69,13 @@ Names are matched by spelling. A name shared by several people (John, Joseph, Ma
 ## Credits
 
 Qur’an text: translation by Marmaduke Pickthall (1930), from the Tanzil Project (https://tanzil.net), served by [quran-api](https://github.com/fawazahmed0/quran-api). Tanzil’s terms ask that the text is not altered and that Tanzil is credited. KJV text from the public-domain PDFs of Tri-County Church of Christ (christistheway.com). Cross-references from [OpenBible.info](https://www.openbible.info/labs/cross-references/), licensed CC-BY. Sentence model: `all-MiniLM-L6-v2` by sentence-transformers.
+
+## Sources of the charity pilot excerpts
+
+The earlier pilot (`data/charity.json`, `public/data/charity.jsonld`, `public/data/editions.json`) quotes short passages from the sources below. Each passage in the data links to its edition and terms.
+
+- World English Bible, American Standard Version, Westminster Leningrad Codex, and the SBL Greek New Testament. [eBible](https://ebible.org/Scriptures/copyright.php)
+- Translation by Talal Itani, ClearQuran.com. [ClearQuran credits and reuse terms](https://clearquran.com/download/)
+- English Translation by Rowwad Translation Center, QuranEnc.com. [QuranEnc reuse terms](https://quranenc.com/en/home/api/)
+- Tanzil Uthmani Arabic text. The unmodified copyright notice is in `public/data/tanzil-notice.txt`. [Tanzil Project](https://tanzil.net/) · [Text terms](https://tanzil.net/docs/text_license)
+- Warsh Muṣḥaf al-Madīnah, King Fahd Glorious Qur’an Printing Complex, edition 2.1. [Official archive mirror](https://cdn.quran.ws/KFGQPC/resources/quran-dev/uthmanic-warsh/UthmanicWarsh_v2-1.zip) · [Usage terms](https://quran.ws/docs/reference/licensing/)
