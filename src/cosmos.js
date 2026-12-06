@@ -486,6 +486,24 @@ export async function createCosmos(container, { onPick }) {
     refreshPanel(`${entity.name} · ${all.length.toLocaleString()} verses`);
   }
 
+  // Verses whose meaning is close to a search: each lights up, brighter the closer it is, with an arc from the sun.
+  function focusMatches(hits, query) {
+    select({ type: 'matches', query });
+    const items = [];
+    const best = Math.max(0.01, ...hits.map((hit) => hit.score));
+    for (const hit of hits.slice(0, ARC_CAP)) {
+      const strength = 0.45 + 0.55 * Math.max(0, hit.score / best);
+      glowVerse(hit.id, strength);
+      const c = new THREE.Color(WORLD_COLORS[bookOf(hit.id).world]);
+      items.push({ a: [0, 0, 0], b: Array.from(versePosition.subarray(hit.id * 3, hit.id * 3 + 3)), ringA: SUN, ringB: verseRing[hit.id],
+        color: [c.r, c.g, c.b], alpha: 0.25 + 0.65 * strength });
+    }
+    commitGlow();
+    focusArcs = replace(focusArcs, arcMesh(items));
+    flyTo(new THREE.Vector3(0, 0, 0), home.length());
+    refreshPanel(`“${query}” · ${hits.length.toLocaleString()} verses close in meaning`);
+  }
+
   // ---------- picking ----------
   const projected = new THREE.Vector3();
   const viewProjection = new THREE.Matrix4();
@@ -654,5 +672,5 @@ export async function createCosmos(container, { onPick }) {
   }
   resize();
   frame();
-  return { focusVerse, focusBook, focusEntity, clear, resize, nearest };
+  return { focusVerse, focusBook, focusEntity, focusMatches, clear, resize, nearest };
 }

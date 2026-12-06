@@ -42,6 +42,7 @@ async function route() {
     if (value === 'v' && extra !== undefined) await showVerseInUniverse(Number(extra));
     else if (value === 'b' && extra) await showBook(extra);
     else if (value === 'e' && extra) await showEntity(decodeURIComponent(extra));
+    else if (value === 'm' && extra) await showMatches(decodeURIComponent(extra));
     else if (value) await showEntity(decodeURIComponent(value));
     else { app.graph.clear(); renderWelcomeInspector(); }
   } else {
@@ -330,6 +331,37 @@ async function showVerseInUniverse(id) {
   app.graph.focusVerse(id, row.links.map((link) => ({ id: link[0], kind: link[1] })));
 }
 
+async function showMatches(query) {
+  app.entity = null;
+  const inspector = clear($('inspector'));
+  inspector.append(el('p', { class: 'eyebrow' }, 'Search by meaning'), el('h2', {}, `“${query}”`), el('p', { class: 'muted' }, 'Asking the model…'));
+  let hits;
+  try {
+    hits = (await searchByMeaning(query, 100)).filter((hit) => hit.score >= 0.38);
+  } catch (error) {
+    clear(inspector);
+    inspector.append(el('p', { class: 'eyebrow' }, 'Search by meaning'), el('h2', {}, `“${query}”`),
+      el('p', { class: 'notice' }, 'Meaning search is not running. Start it with npm run search (npm run dev starts it for you).'));
+    app.graph.clear(true);
+    return;
+  }
+  app.graph.focusMatches(hits, query);
+  const counts = { ot: 0, nt: 0, q: 0 };
+  hits.forEach((hit) => { counts[verseWorld(hit.id)] += 1; });
+  clear(inspector);
+  inspector.scrollTop = 0;
+  inspector.append(
+    el('p', { class: 'eyebrow' }, 'Search by meaning'),
+    el('h2', {}, `“${query}”`),
+    el('p', { class: 'muted' }, `${hits.length} verses lit up in the universe, brightest where the meaning is closest. Click one to see its own connections.`),
+    el('div', { class: 'counts' }, ['ot', 'nt', 'q'].map((world) => el('span', { style: `--c:${WORLD_COLORS[world]}` },
+      el('b', {}, counts[world].toLocaleString()), WORLD_NAMES[world]))),
+    el('ul', { class: 'entity-verses' }, hits.map((hit) => el('li', {},
+      el('button', { class: 'ref', style: `--c:${WORLD_COLORS[verseWorld(hit.id)]}`, onClick: () => go(`#/g/v/${hit.id}`) },
+        `${verseRef(hit.id)} · ${hit.score.toFixed(2)}`),
+      el('span', {}, snippet(verseText(hit.id), 150))))));
+}
+
 async function showBook(id) {
   const book = data.bookById.get(id);
   if (!book) return;
@@ -485,7 +517,8 @@ function setupSearch() {
       if (mine !== latest) return;
       clear(section);
       const fresh = hits.filter((hit) => hit.score >= 0.38 && !shown.has(hit.id)).slice(0, 25);
-      section.append(heading('Similar in meaning', 'closest first · score out of 1'));
+      section.append(heading('Similar in meaning', 'closest first · score out of 1'),
+        el('button', { class: 'chip light', onClick: () => { close(); go(`#/g/m/${encodeURIComponent(query)}`); } }, 'Light up all matches in the 3D universe'));
       for (const hit of fresh) {
         section.append(resultRow(verseRef(hit.id), snippet(verseText(hit.id), 130), verseHash(hit.id), verseWorld(hit.id), [], hit.score));
       }

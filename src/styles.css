@@ -231,3 +231,4 @@ select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid va
 .result-ref { display: flex; flex-direction: column; gap: 1px; }
 .score { font-weight: 500; color: var(--muted); }
 .results code { background: var(--bg); padding: 1px 5px; border-radius: 5px; }
+.chip.light { margin: 4px 6px 6px; border-color: rgba(255, 207, 107, 0.5); color: #ffd36b; }
