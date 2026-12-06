@@ -146,3 +146,11 @@ export function searchEntities(query, limit = 6) {
     .sort((a, b) => b.mentionCount - a.mentionCount)
     .slice(0, limit);
 }
+
+// Meaning search: asks the local server (scripts/semantic_server.py) for the verses closest in meaning to a query.
+export async function searchByMeaning(query, count = 40, signal) {
+  const response = await fetch(`api/semantic?q=${encodeURIComponent(query)}&k=${count}`, { signal });
+  if (!response.ok) throw new Error(`Meaning search answered ${response.status}`);
+  const body = await response.json();
+  return body.results.map(([id, score]) => ({ id, score }));
+}

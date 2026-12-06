@@ -18,15 +18,25 @@ MIN_WORDS = 6
 BATCH = 64
 
 
-def embed_texts(texts):
-    import onnxruntime
-    from tokenizers import Tokenizer
+_RUNTIME = {}
 
-    tokenizer = Tokenizer.from_file(str(TOKENIZER))
-    tokenizer.enable_truncation(max_length=128)
-    tokenizer.enable_padding(length=None)
-    session = onnxruntime.InferenceSession(str(MODEL), providers=['CPUExecutionProvider'])
-    wanted = {item.name for item in session.get_inputs()}
+
+def runtime():
+    """The tokenizer and model session, loaded once so repeated queries are fast."""
+    if not _RUNTIME:
+        import onnxruntime
+        from tokenizers import Tokenizer
+
+        tokenizer = Tokenizer.from_file(str(TOKENIZER))
+        tokenizer.enable_truncation(max_length=128)
+        tokenizer.enable_padding(length=None)
+        session = onnxruntime.InferenceSession(str(MODEL), providers=['CPUExecutionProvider'])
+        _RUNTIME.update(tokenizer=tokenizer, session=session, wanted={item.name for item in session.get_inputs()})
+    return _RUNTIME['tokenizer'], _RUNTIME['session'], _RUNTIME['wanted']
+
+
+def embed_texts(texts, quiet=False):
+    tokenizer, session, wanted = runtime()
     order = sorted(range(len(texts)), key=lambda index: len(texts[index]))  # Similar lengths pad less.
     vectors = np.zeros((len(texts), 384), dtype=np.float32)
     for start in range(0, len(order), BATCH):
@@ -41,7 +51,7 @@ def embed_texts(texts):
         pooled = (hidden * mask).sum(axis=1) / np.maximum(mask.sum(axis=1), 1e-9)
         pooled /= np.maximum(np.linalg.norm(pooled, axis=1, keepdims=True), 1e-9)
         vectors[batch] = pooled
-        if (start // BATCH) % 50 == 0:
+        if not quiet and (start // BATCH) % 50 == 0:
             print(f'  embedded {start + len(batch):,}/{len(texts):,}', file=sys.stderr, flush=True)
     return vectors
 

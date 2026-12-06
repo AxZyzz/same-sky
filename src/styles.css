@@ -223,3 +223,11 @@ select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid va
 .collapse { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); line-height: 1; }
 .graph-panel.collapsed > :not(.panel-head) { display: none; }
 .graph-panel.collapsed { width: auto; }
+
+/* ---- meaning search ---- */
+.result-heading { margin: 8px 6px 2px; font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.result-heading small { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.meaning { margin-bottom: 6px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.result-ref { display: flex; flex-direction: column; gap: 1px; }
+.score { font-weight: 500; color: var(--muted); }
+.results code { background: var(--bg); padding: 1px 5px; border-radius: 5px; }

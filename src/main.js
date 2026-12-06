@@ -3,7 +3,7 @@ import '@fontsource-variable/space-grotesk';
 import './styles.css';
 import {
   KIND_ORDER, WORLD_COLORS, WORLD_NAMES, WORLD_SHORT, chapterIndex, data, findReference, loadAtlas, loadChapter, loadCore, loadGraph, loadVerse, locate,
-  searchEntities, searchVerses, sourceLink, verseRef, verseText, verseWorld,
+  searchByMeaning, searchEntities, searchVerses, sourceLink, verseRef, verseText, verseWorld,
 } from './data.js';
 import { clear, debounce, el, highlight, highlightTerms, snippet } from './util.js';
 import { connectionMap, countMatrix } from './map.js';
@@ -447,9 +447,14 @@ function setupSearch() {
   const input = $('search');
   const results = $('results');
   const close = () => { results.hidden = true; };
+  let latest = 0;
+  let controller = null;
+  const heading = (text, note) => el('p', { class: 'result-heading' }, text, note ? el('small', {}, note) : null);
   const run = debounce(() => {
     const query = input.value.trim();
     if (query.length < 2) { close(); return; }
+    const mine = ++latest;
+    controller?.abort();
     clear(results);
     const reference = findReference(query);
     const terms = query.split(/\s+/);
@@ -460,12 +465,40 @@ function setupSearch() {
       results.append(el('button', { class: 'result entity', onClick: () => { close(); go(entityHash(entity.id)); } },
         el('b', {}, entity.name), el('span', {}, `${entity.type} · ${entity.counts.ot + entity.counts.nt + entity.counts.q} verses`)));
     }
-    for (const id of searchVerses(query)) results.append(resultRow(verseRef(id), snippet(verseText(id), 130), verseHash(id), verseWorld(id), terms));
-    if (!results.children.length) results.append(el('p', { class: 'muted pad' }, 'No verses match.'));
+    // A sentence is looked up by meaning first; word matches follow. For several words only the exact phrase counts,
+    // since "there", "is" and "God" alone match half the Bible.
+    const phrase = query.toLowerCase();
+    const wordHits = searchVerses(query, 40).filter((id) => terms.length < 3 || verseText(id).toLowerCase().includes(phrase)).slice(0, 10);
+    const byMeaning = reference === undefined && query.length >= 3;
+    // The same query, by meaning: "there is only one God" also finds "Hear, O Israel: The LORD our God is one LORD".
+    const section = el('div', { class: 'meaning' }, heading('Similar in meaning', 'asking the model…'));
+    if (byMeaning) results.append(section);
+    if (wordHits.length) {
+      results.append(heading(terms.length < 3 ? 'Contains your words' : 'Contains your exact words'));
+      for (const id of wordHits) results.append(resultRow(verseRef(id), snippet(verseText(id), 130), verseHash(id), verseWorld(id), terms));
+    }
     results.hidden = false;
-  });
-  const resultRow = (ref, text, hash, world, terms) => el('button', { class: 'result', onClick: () => { close(); go(hash); } },
-    el('span', { class: 'result-ref', style: `--c:${WORLD_COLORS[world]}` }, ref),
+    if (!byMeaning) return;
+    controller = new AbortController();
+    const shown = new Set(wordHits);
+    searchByMeaning(query, 40, controller.signal).then((hits) => {
+      if (mine !== latest) return;
+      clear(section);
+      const fresh = hits.filter((hit) => hit.score >= 0.38 && !shown.has(hit.id)).slice(0, 25);
+      section.append(heading('Similar in meaning', 'closest first · score out of 1'));
+      for (const hit of fresh) {
+        section.append(resultRow(verseRef(hit.id), snippet(verseText(hit.id), 130), verseHash(hit.id), verseWorld(hit.id), [], hit.score));
+      }
+      if (!fresh.length) section.append(el('p', { class: 'muted pad' }, 'Nothing close in meaning.'));
+    }).catch((error) => {
+      if (error.name === 'AbortError' || mine !== latest) return;
+      clear(section);
+      section.append(heading('Similar in meaning'),
+        el('p', { class: 'muted pad' }, 'Meaning search is not running. Start it with ', el('code', {}, 'npm run search'), ' (npm run dev starts it for you).'));
+    });
+  }, 220);
+  const resultRow = (ref, text, hash, world, terms, score) => el('button', { class: 'result', onClick: () => { close(); go(hash); } },
+    el('span', { class: 'result-ref', style: `--c:${WORLD_COLORS[world]}` }, ref, score === undefined ? null : el('small', { class: 'score' }, score.toFixed(2))),
     el('span', { class: 'result-text' }, terms.length ? highlightTerms(text, terms) : text));
   input.addEventListener('input', run);
   input.addEventListener('keydown', (event) => {
