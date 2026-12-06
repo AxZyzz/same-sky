@@ -467,7 +467,7 @@ function renderWelcomeInspector() {
   const kinds = manifest.linkKinds;
   const inspector = clear($('inspector'));
   inspector.append(
-    el('p', { class: 'eyebrow' }, 'Scripture Atlas'),
+    el('p', { class: 'eyebrow' }, 'Same Sky'),
     el('h2', {}, 'Follow a verse across the texts'),
     el('p', { class: 'muted' }, 'Pick a verse to see everything linked to it: curated parallels, standard cross-references, shared names, shared wording and verses that mean something similar.'),
     el('dl', { class: 'stats' },

@@ -1,4 +1,4 @@
-"""Write the Scripture Atlas as an Obsidian folder: hub, text, book, chapter, verse, name and topic notes.
+"""Write Same Sky as an Obsidian folder: hub, text, book, chapter, verse, name and topic notes.
 
 Every note has YAML frontmatter and a unique file name, so wikilinks resolve by name wherever the folder sits
 in a vault. Structure (each arrow is a link, and every verse also links to all of its connections):
@@ -27,7 +27,7 @@ CORPUS = {
 NAMES_INDEX = 'Scripture names — Index'
 TOPICS_INDEX = 'Scripture topics — Index'
 REVIEW_NOTE = 'Scripture review — Pending'
-HUB = 'Scripture Atlas'
+HUB = 'Same Sky'
 UNSAFE = re.compile(r'[\\/:*?"<>|#^\[\]]')
 IGNORED_DIRS = ('node_modules', '.git', '.obsidian', '.claude', '.trash', 'dist', 'build', '.next')
 

@@ -1,6 +1,6 @@
-# Scripture Atlas
+# Same Sky
 
-A verse-cited comparative graph of the Old Testament (KJV), the New Testament (KJV) and the Qur’an (Marmaduke Pickthall’s 1930 translation, public domain). The repo holds the data pipeline and a browser app that reads its output.
+Same Sky: a verse-cited comparative graph of the Old Testament (KJV), the New Testament (KJV) and the Qur’an (Marmaduke Pickthall’s 1930 translation, public domain). The repo holds the data pipeline and a browser app that reads its output.
 
 ## Run the app
 
@@ -42,7 +42,7 @@ Qur’an verses use the standard Ḥafṣ numbering (2:255 is Ayat al-Kursi). Pi
 
 ## Output
 
-- **Obsidian notes** (about 40,000, `scripts/vault.py`): hub-free folder of notes with YAML frontmatter, unique file names and wikilinks only (text → book → chapter → verse, names, topics; every connection on both of its verses). Inside an Obsidian vault with a `.obsidian` folder above this project the build writes to `Personal/Learning/Scripture Atlas/`; otherwise to `./vault`. Override with `python scripts/build_worlds.py .. --vault <folder>`. Ignore this project folder in the vault (`userIgnoreFilters`) so its code and PDFs stay off the graph.
+- **Obsidian notes** (about 40,000, `scripts/vault.py`): folder of notes with YAML frontmatter, unique file names and wikilinks only (text → book → chapter → verse, names, topics; every connection on both of its verses). Inside an Obsidian vault with a `.obsidian` folder above this project the build writes to `Personal/Learning/Same Sky/`; otherwise to `./vault`. Override with `python scripts/build_worlds.py .. --vault <folder>`. Ignore this project folder in the vault (`userIgnoreFilters`) so its code and PDFs stay off the graph.
 - `public/data/worlds/index.json`: manifest, topics, relation kinds, counts.
 - `public/data/worlds/books/*.json`: one file per chapter with verse text, PDF pages, topics, entities and links.
 - `public/data/worlds/atlas.json`: connection counts between every two books, by kind, for the Universe arcs.

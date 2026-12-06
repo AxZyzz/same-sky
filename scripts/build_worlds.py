@@ -25,10 +25,10 @@ OUTPUT = ROOT / 'public' / 'data' / 'worlds'
 
 
 def default_vault():
-    """Inside an Obsidian vault the notes go to Personal/Learning/Scripture Atlas; elsewhere to ./vault."""
+    """Inside an Obsidian vault the notes go to Personal/Learning/Same Sky; elsewhere to ./vault."""
     for parent in ROOT.parents:
         if (parent / '.obsidian').is_dir():
-            return parent / 'Personal' / 'Learning' / 'Scripture Atlas'
+            return parent / 'Personal' / 'Learning' / 'Same Sky'
     return ROOT / 'vault'
 WORLDS = {
     'ot': {'name': 'Old Testament', 'edition': 'King James Version', 'file': 'KJVold.pdf', 'color': '#ffba6b'},
@@ -438,7 +438,7 @@ def browser_pack(records, edges, definitions, audits, directory, entities):
         'nodes': [{'id': e['id'], 'name': name, 'type': e['type'], 'counts': e['counts'], 'ambiguous': e['ambiguous']}
                   for name, e in entities.entities.items()],
         'links': graph, 'related': related})
-    manifest = {'name': 'Scripture Atlas', 'worlds': worlds, 'topics': list(topics.values()), 'relations': RELATIONS,
+    manifest = {'name': 'Same Sky', 'worlds': worlds, 'topics': list(topics.values()), 'relations': RELATIONS,
                 'attribution': [crossrefs.ATTRIBUTION],
                 'entityCount': len(entities.entities), 'entityLinkCount': len(graph), 'linkKinds': dict(kinds),
                 'verseCount': len(records), 'crossCount': sum(1 for e in edges if e.scope == 'cross'),
