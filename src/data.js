@@ -154,3 +154,10 @@ export async function searchByMeaning(query, count = 40, signal) {
   const body = await response.json();
   return body.results.map(([id, score]) => ({ id, score }));
 }
+
+// Ask: a plain-language question answered with verses (scripts/semantic_server.py, /api/ask).
+export async function askQuestion(question) {
+  const response = await fetch(`api/ask?q=${encodeURIComponent(question)}`);
+  if (!response.ok) throw new Error(`Ask answered ${response.status}`);
+  return response.json();
+}

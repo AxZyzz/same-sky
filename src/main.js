@@ -7,6 +7,7 @@ import {
 } from './data.js';
 import { clear, debounce, el, highlight, highlightTerms, snippet } from './util.js';
 import { connectionMap, countMatrix } from './map.js';
+import { createAsk } from './ask.js';
 
 const $ = (id) => document.getElementById(id);
 const app = {
@@ -345,15 +346,27 @@ async function showMatches(query) {
     app.graph.clear(true);
     return;
   }
+  renderHits(query, hits);
+}
+
+// Light up a list of verses in the universe and list them in the side panel.
+async function lightUp(hits, label) {
+  setView('graph');
+  await ensureGraph();
+  app.entity = null;
+  renderHits(label, hits);
+}
+
+function renderHits(query, hits) {
+  const inspector = clear($('inspector'));
   app.graph.focusMatches(hits, query);
   const counts = { ot: 0, nt: 0, q: 0 };
   hits.forEach((hit) => { counts[verseWorld(hit.id)] += 1; });
-  clear(inspector);
   inspector.scrollTop = 0;
   inspector.append(
-    el('p', { class: 'eyebrow' }, 'Search by meaning'),
+    el('p', { class: 'eyebrow' }, 'Verses lit up'),
     el('h2', {}, `“${query}”`),
-    el('p', { class: 'muted' }, `${hits.length} verses lit up in the universe, brightest where the meaning is closest. Click one to see its own connections.`),
+    el('p', { class: 'muted' }, `${hits.length} verses lit up in the universe, brightest where the match is closest. Click one to see its own connections.`),
     el('div', { class: 'counts' }, ['ot', 'nt', 'q'].map((world) => el('span', { style: `--c:${WORLD_COLORS[world]}` },
       el('b', {}, counts[world].toLocaleString()), WORLD_NAMES[world]))),
     el('ul', { class: 'entity-verses' }, hits.map((hit) => el('li', {},
@@ -558,6 +571,12 @@ async function start() {
   }
   renderLibrary();
   setupSearch();
+  const ask = createAsk({
+    openVerse: (id) => go(verseHash(id)),
+    lightUp: (hits, label) => lightUp(hits, label),
+  });
+  document.body.append(ask.element);
+  $('ask-open').addEventListener('click', () => ask.toggle());
   document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', () => {
     if (tab.dataset.view === 'graph') go('#/g');
     else go(app.selected !== null ? `#/v/${app.selected}` : '#/');

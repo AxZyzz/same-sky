@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-const SEARCH_PORT = 5191;
+const SEARCH_PORT = 5191; // the meaning-search and Ask server
 
 // Starts the local meaning-search server (Python) with the dev server and stops it with it.
 function meaningSearch() {
@@ -29,7 +29,7 @@ export default defineConfig({
     host: 'localhost',
     port: 5190,
     strictPort: true,
-    proxy: { '/api/semantic': `http://127.0.0.1:${SEARCH_PORT}` },
+    proxy: { '/api': `http://127.0.0.1:${SEARCH_PORT}` },
   },
   build: { chunkSizeWarningLimit: 900 },
 });
