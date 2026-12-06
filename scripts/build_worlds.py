@@ -17,11 +17,19 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import crossrefs
 from connections import Entities
 import meaning
+from vault import KIND_GROUP, write_vault
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'public' / 'data' / 'worlds'
-VAULT = ROOT / 'vault'
+
+
+def default_vault():
+    """Inside an Obsidian vault the notes go to Personal/Learning/Scripture Atlas; elsewhere to ./vault."""
+    for parent in ROOT.parents:
+        if (parent / '.obsidian').is_dir():
+            return parent / 'Personal' / 'Learning' / 'Scripture Atlas'
+    return ROOT / 'vault'
 WORLDS = {
     'ot': {'name': 'Old Testament', 'edition': 'King James Version', 'file': 'KJVold.pdf', 'color': '#ffba6b'},
     'nt': {'name': 'New Testament', 'edition': 'King James Version', 'file': 'KJVnew.pdf', 'color': '#a2adff'},
@@ -357,120 +365,6 @@ def meaning_edges(records, edges):
                                 'Read both passages before relying on the link.')
 
 
-def wikilink(verse):
-    return f'[[{verse.note}|{verse.ref}]]'
-
-
-def verse_markdown(verse, records, topics, entities):
-    metadata = {'id': verse.stable_id, 'aliases': [verse.ref], 'world': WORLDS[verse.corpus]['name'],
-                'source': verse.citation(), 'pages': verse.pages, 'needs_review': verse.needs_review}
-    lines = ['---', json.dumps(metadata, ensure_ascii=False), '---', '', f'# {verse.ref}', '', verse.text,
-             '', f'Source · {verse.citation()}.']
-    if verse.needs_review:
-        lines.extend(['', '> Verify this OCR text against the PDF before citing it.'])
-    if verse.matches:
-        lines.extend(['', '## Topics', ''])
-        lines.extend(f'- [[Topics/{identifier}|{topics[identifier]["name"]}]] · “{proof}”' for identifier, proof in verse.matches)
-    if verse.entities:
-        lines.extend(['', '## People, places and groups', ''])
-        lines.extend(f'- [[Entities/{entities[name]["id"]}|{name}]] · {entities[name]["type"]}' for name in verse.entities)
-    lines.extend(['', '## In the same text', ''])
-    if verse.before is not None:
-        lines.append(f'- Previous verse · {wikilink(records[verse.before])}')
-    if verse.after is not None:
-        lines.append(f'- Next verse · {wikilink(records[verse.after])}')
-    for scope, title in (('within', 'Internal connections'), ('cross', 'Connections across texts')):
-        edges = [edge for edge in verse.edges if edge.scope == scope]
-        if not edges:
-            continue
-        lines.extend(['', f'## {title}', ''])
-        for edge in edges:
-            other, from_quote, to_quote = edge.oriented(verse)
-            quotes = f' “{from_quote}” ↔ “{to_quote}”' if from_quote else ''
-            lines.append(f'- {wikilink(other)} · **{RELATIONS[edge.kind]}**. {edge.reason}{quotes} '
-                         f'({other.citation()}).')
-    return '\n'.join(lines) + '\n'
-
-
-def write_vault(records, topics, manifest, pending, entities, related):
-    archive_path = OUTPUT / 'scripture-worlds.zip'
-    archive_path.parent.mkdir(parents=True, exist_ok=True)
-    temp = archive_path.with_suffix('.tmp')
-
-    with ZipFile(temp, 'w', ZIP_DEFLATED, compresslevel=5) as archive:
-        def note(path, text):
-            local_path = VAULT / path
-            local_path.parent.mkdir(parents=True, exist_ok=True)
-            local_path.write_text(text, encoding='utf-8')
-            archive.writestr(path, text)
-
-        note('Start here.md', '# Scripture Atlas\n\n' + '\n'.join(
-            f'- [[{world["folder"]}/Index|{world["name"]}]] · {world["verseCount"]:,} verses'
-            for world in manifest['worlds']) + '\n- [[Topics/Index|Connection center]]\n- [[Entities/Index|People, places and groups]]\n')
-        for world in manifest['worlds']:
-            note(f'{world["folder"]}/Index.md', f'# {world["name"]}\n\n' + '\n'.join(
-                f'- [[{world["folder"]}/{book["id"]}/Index|{book["name"]}]]' for book in world['books']) + '\n')
-        entity_lines = ['# People, places and groups', '',
-                        'Names found in the texts, grouped by spelling variants. Open one to read every verse that names it.', '']
-        for name, entity in sorted(entities.entities.items(), key=lambda item: -item[1]['mentionCount']):
-            counts = entity['counts']
-            entity_lines.append(f'- [[Entities/{entity["id"]}|{name}]] · {entity["type"]} · OT {counts["ot"]} · NT {counts["nt"]} · Qur’an {counts["q"]}')
-            page = [f'# {name}', '', f'{entity["type"]} · found by {entity["typeBasis"]}.']
-            if entity['aliases']:
-                page.append('Also written: ' + ', '.join(entity['aliases']) + '.')
-            if entity['ambiguous']:
-                page.append('> Several people share this name. Read each verse before treating two mentions as the same person.')
-            page.append('')
-            for world in manifest['worlds']:
-                numbers = entity['verses'][world['id']]
-                if numbers:
-                    page.extend([f'## {world["name"]} · {len(numbers)} verses', ''])
-                    page.extend(f'- {wikilink(records[number])}' for number in numbers)
-                    page.append('')
-            if entity['id'] in related:
-                names = {item['id']: key for key, item in entities.entities.items()}
-                page.extend(['## Often named alongside', ''])
-                page.extend(f'- [[Entities/{other}|{names[other]}]] · {weight} verses' for other, weight in related[entity['id']])
-            note(f'Entities/{entity["id"]}.md', '\n'.join(page) + '\n')
-        note('Entities/Index.md', '\n'.join(entity_lines) + '\n')
-        topic_index = ['# Connection center', '']
-        for topic in topics.values():
-            topic_index.append(f'- [[Topics/{topic["id"]}|{topic["name"]}]]')
-            passages = [records[number] for ids in topic['verses'].values() for number in ids]
-            note(f'Topics/{topic["id"]}.md', f'# {topic["name"]}\n\n{topic["description"]}\n\n' + '\n'.join(
-                f'- {wikilink(verse)} · “{next(proof for key, proof in verse.matches if key == topic["id"])}”'
-                for verse in passages) + '\n')
-        note('Topics/Index.md', '\n'.join(topic_index) + '\n')
-
-        first_chapters = defaultdict(list)
-        for verse in records:
-            note(f'{verse.note}.md', verse_markdown(verse, records, topics, entities.entities))
-            if not first_chapters[verse.book_id] or first_chapters[verse.book_id][-1].chapter != verse.chapter:
-                first_chapters[verse.book_id].append(verse)
-        for world in manifest['worlds']:
-            for book in world['books']:
-                note(f'{world["folder"]}/{book["id"]}/Index.md', f'# {book["name"]}\n\n' + '\n'.join(
-                    f'- Chapter {verse.chapter} · {wikilink(verse)}' for verse in first_chapters[book['id']]) + '\n')
-
-        review_lines = ['# Pending review', '', 'These proposed links need a verified match to both source pages.', '']
-        for item in pending:
-            endpoints = [item.get('from', {}), item.get('to', {})]
-            references = [f'{p.get("book") or "Qur’an"} {p.get("chapter", "?")}:{p.get("verse", "?")}' for p in endpoints]
-            review_lines.append(f'- {references[0]} ↔ {references[1]} · {item.get("reason", "Check source evidence.")}')
-        review_lines.extend(['', '## Proposed identities', '',
-                             'Later traditions equate these names. The texts do not, so they are not merged in the graph.', ''])
-        review_lines.extend(f'- {" ↔ ".join(item["names"])} · {item["reason"]}' for item in entities.seeds['proposedIdentities'])
-        note('Review/Pending.md', '\n'.join(review_lines) + '\n')
-
-    temp.replace(archive_path)
-
-
-# Rings of the universe view, strongest evidence first: curated, cross-reference, shared name, meaning, shared words.
-KIND_GROUP = {'quotation': 0, 'explicit_reference': 0, 'shared_event': 0, 'shared_teaching': 0, 'contrast': 0,
-              'related_passage': 0, 'cross_reference': 1, 'shared_entity': 2, 'similar_meaning': 3,
-              'shared_wording': 4, 'shared_vocabulary': 4}
-
-
 def atlas_pairs(edges):
     """How many connections run between every two books, by evidence group, for the 3D universe view."""
     pairs = defaultdict(lambda: [0] * 5)
@@ -561,6 +455,7 @@ def browser_pack(records, edges, definitions, audits, directory, entities):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_directory', nargs='?', default=ROOT.parent, type=Path)
+    parser.add_argument('--vault', type=Path, default=None, help='Folder for the Obsidian notes.')
     args = parser.parse_args()
     directory = args.source_directory.resolve()
     definitions = json.loads((ROOT / 'data' / 'topics.json').read_text(encoding='utf-8'))
@@ -575,7 +470,9 @@ def main():
     edges += reference_edges(records, edges)
     edges += meaning_edges(records, edges)
     manifest, topics, related = browser_pack(records, edges, definitions, audits, directory, entities)
-    write_vault(records, topics, manifest, pending, entities, related)
+    vault = (args.vault or default_vault()).resolve()
+    write_vault(vault, records, topics, manifest, pending, entities, related, OUTPUT / 'scripture-worlds.zip')
+    print(f'Wrote the notes to {vault}', flush=True)
     sources = ROOT / 'public' / 'sources'
     sources.mkdir(parents=True, exist_ok=True)
     for spec in WORLDS.values():
