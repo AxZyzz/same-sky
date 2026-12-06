@@ -2,7 +2,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import './styles.css';
 import {
-  KIND_ORDER, WORLD_COLORS, WORLD_NAMES, WORLD_SHORT, chapterIndex, data, findReference, loadChapter, loadCore, loadGraph, locate,
+  KIND_ORDER, WORLD_COLORS, WORLD_NAMES, WORLD_SHORT, chapterIndex, data, findReference, loadAtlas, loadChapter, loadCore, loadGraph, loadVerse, locate,
   searchEntities, searchVerses, sourceLink, verseRef, verseText, verseWorld,
 } from './data.js';
 import { clear, debounce, el, highlight, highlightTerms, snippet } from './util.js';
@@ -20,13 +20,17 @@ const app = {
 
 // ---------- routing ----------
 
+const verseHash = (id) => (app.view === 'graph' ? `#/g/v/${id}` : `#/v/${id}`);
+const entityHash = (id) => (app.view === 'graph' ? `#/g/e/${encodeURIComponent(id)}` : `#/e/${encodeURIComponent(id)}`);
+const bookHash = (id) => `#/g/b/${id}`;
+
 function go(hash) {
   if (location.hash === hash) route();
   else location.hash = hash;
 }
 
 async function route() {
-  const [, kind, value] = location.hash.split('/');
+  const [, kind, value, extra] = location.hash.split('/');
   if (kind === 'v' && value !== undefined) {
     setView('read');
     await showVerse(Number(value));
@@ -34,8 +38,12 @@ async function route() {
     await showEntity(decodeURIComponent(value));
   } else if (kind === 'g') {
     setView('graph');
-    if (value) await showEntity(decodeURIComponent(value), { keepView: true });
-    else renderWelcomeInspector();
+    await ensureGraph();
+    if (value === 'v' && extra !== undefined) await showVerseInUniverse(Number(extra));
+    else if (value === 'b' && extra) await showBook(extra);
+    else if (value === 'e' && extra) await showEntity(decodeURIComponent(extra));
+    else if (value) await showEntity(decodeURIComponent(value));
+    else { app.graph.clear(); renderWelcomeInspector(); }
   } else {
     setView('read');
     if (!app.chapter) await openChapter(data.chapters[0]);
@@ -58,16 +66,22 @@ async function ensureGraph() {
   if (!graphLoading) {
     graphLoading = (async () => {
       const container = $('graph');
-      const note = el('div', { class: 'graph-loading' }, 'Laying out the names…');
+      const note = el('div', { class: 'graph-loading' }, 'Building the universe…');
       container.append(note);
-      const { createGraph } = await import('./graph3d.js');
+      const { createCosmos } = await import('./cosmos.js');
       await new Promise((resolve) => setTimeout(resolve, 30));
-      app.graph = await createGraph(container, { onSelect: (id) => go(`#/g/${encodeURIComponent(id)}`) });
+      app.graph = await createCosmos(container, { onPick: handlePick });
       note.remove();
-      if (app.entity) app.graph.focus(app.entity, { fly: true });
     })();
   }
   await graphLoading;
+}
+
+function handlePick(hit) {
+  if (hit.kind === 'verse') go(`#/g/v/${hit.id}`);
+  else if (hit.kind === 'book') go(bookHash(hit.id));
+  else if (hit.kind === 'entity') go(`#/g/e/${encodeURIComponent(hit.id)}`);
+  else go('#/g');
 }
 
 // ---------- library ----------
@@ -180,7 +194,6 @@ async function showVerse(id) {
   node?.classList.add('selected');
   node?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   renderVerseInspector(app.rows.find((row) => row.id === id));
-  app.graph?.focus(null);
 }
 
 // ---------- inspector: verse ----------
@@ -195,6 +208,7 @@ function renderVerseInspector(row) {
   inspector.append(
     el('p', { class: 'eyebrow', style: `color:${WORLD_COLORS[row.world]}` }, WORLD_NAMES[row.world]),
     el('h2', {}, row.ref),
+    app.view === 'graph' ? el('button', { class: 'chip open-reader', onClick: () => go(`#/v/${row.id}`) }, 'Open in reader') : null,
     el('blockquote', { class: 'focus-text' }, row.text),
     row.world === 'q'
       ? el('p', { class: 'source' }, 'Source: Pickthall translation, text from Tanzil · ',
@@ -208,7 +222,7 @@ function renderVerseInspector(row) {
     inspector.append(el('h3', {}, 'Names in this verse'), el('div', { class: 'chips' },
       row.entities.map((id) => {
         const entity = data.entityById.get(id);
-        return el('button', { class: 'chip', onClick: () => go(`#/e/${encodeURIComponent(id)}`) }, entity ? entity.name : id);
+        return el('button', { class: 'chip', onClick: () => go(entityHash(id)) }, entity ? entity.name : id);
       })));
   }
   if (row.topics.length) {
@@ -218,7 +232,7 @@ function renderVerseInspector(row) {
   }
   const everything = parseLinks(row);
   if (everything.length) {
-    inspector.append(el('h3', {}, 'Connection map'), connectionMap(row, everything, (id) => go(`#/v/${id}`)),
+    inspector.append(el('h3', {}, 'Connection map'), connectionMap(row, everything, (id) => go(verseHash(id))),
       el('h3', {}, 'At a glance'), countMatrix(everything));
   }
   inspector.append(linksSection(row));
@@ -284,7 +298,7 @@ function linkCard(row, link) {
   const weak = link.kind === 'similar_meaning' || link.kind === 'shared_vocabulary';
   const card = el('article', { class: `link${weak ? ' weak' : ''}`, style: `--c:${WORLD_COLORS[link.world]}` },
     el('header', {},
-      el('button', { class: 'ref', onClick: () => go(`#/v/${link.id}`) }, verseRef(link.id)),
+      el('button', { class: 'ref', onClick: () => go(verseHash(link.id)) }, verseRef(link.id)),
       el('span', { class: 'badge' }, kindLabel)),
     el('p', { class: 'snippet' }, highlight(snippet(verseText(link.id), 220), link.other)),
     el('p', { class: 'reason' }, link.reason));
@@ -298,12 +312,61 @@ function linkCard(row, link) {
 
 // ---------- inspector: names ----------
 
-async function showEntity(id, { keepView = false } = {}) {
+async function showEntity(id) {
   const entity = data.entityById.get(id);
   if (!entity) return;
   app.entity = id;
-  if (app.view === 'graph' || keepView) app.graph?.focus(id, { fly: true });
+  if (app.view === 'graph') app.graph?.focusEntity(id);
   renderEntityInspector(entity);
+}
+
+async function showVerseInUniverse(id) {
+  if (Number.isNaN(id) || !data.verses[id]) return;
+  const row = await loadVerse(id);
+  app.selected = id;
+  app.entity = null;
+  app.linkFilter = { world: 'all', kind: 'all', shown: 30 };
+  renderVerseInspector(row);
+  app.graph.focusVerse(id, row.links.map((link) => ({ id: link[0], kind: link[1] })));
+}
+
+async function showBook(id) {
+  const book = data.bookById.get(id);
+  if (!book) return;
+  app.entity = null;
+  app.graph.focusBook(id);
+  await renderBookInspector(book);
+}
+
+async function renderBookInspector(book) {
+  const atlas = await loadAtlas();
+  const totals = [0, 0, 0, 0, 0];
+  const others = [];
+  for (const row of atlas.pairs) {
+    if (row[0] !== book.id && row[1] !== book.id) continue;
+    row.slice(2).forEach((value, group) => { totals[group] += value; });
+    others.push([row[0] === book.id ? row[1] : row[0], row.slice(2).reduce((sum, value) => sum + value, 0)]);
+  }
+  others.sort((a, b) => b[1] - a[1]);
+  const inspector = clear($('inspector'));
+  inspector.scrollTop = 0;
+  inspector.append(
+    el('p', { class: 'eyebrow', style: `color:${WORLD_COLORS[book.world]}` }, WORLD_NAMES[book.world]),
+    el('h2', {}, book.world === 'q' ? `Qur’an · ${book.name}` : book.name),
+    el('p', { class: 'muted' }, `${book.verseCount.toLocaleString()} verses · ${(atlas.within[book.id] || 0).toLocaleString()} connections inside the book`),
+    el('button', { class: 'chip', onClick: () => go(`#/v/${book.start}`) }, 'Open in reader'),
+    el('h3', {}, 'Connections to other books'),
+    el('ul', { class: 'kinds' }, atlas.groups.map((label, group) => el('li', {}, el('b', {}, label), el('span', {}, totals[group].toLocaleString())))),
+    el('h3', {}, 'Most connected books'),
+    el('div', { class: 'chips' }, others.slice(0, 24).map(([id, count]) => {
+      const other = data.bookById.get(id);
+      return el('button', { class: 'chip', style: `border-color:${WORLD_COLORS[other.world]}55`, onClick: () => go(bookHash(id)) },
+        other.world === 'q' ? `Qur’an · ${other.name}` : other.name, el('small', {}, count.toLocaleString()));
+    })),
+    el('h3', {}, book.world === 'q' ? 'Verses' : 'Chapters'),
+    el('div', { class: 'chips' }, book.world === 'q'
+      ? [el('button', { class: 'chip', onClick: () => go(`#/g/v/${book.start}`) }, 'First verse')]
+      : book.chapters.map((chapter) => el('button', { class: 'chip', onClick: () => go(`#/g/v/${chapter.start}`) }, chapter.number))));
 }
 
 function renderEntityInspector(entity) {
@@ -327,7 +390,7 @@ function renderEntityInspector(entity) {
     const more = el('button', { class: 'more' }, '');
     const fill = () => {
       ids.slice(shown, shown + 25).forEach((id) => list.append(el('li', {},
-        el('button', { class: 'ref', onClick: () => go(`#/v/${id}`) }, verseRef(id)),
+        el('button', { class: 'ref', onClick: () => go(verseHash(id)) }, verseRef(id)),
         el('span', {}, highlight(snippet(verseText(id), 150), entity.name)))));
       shown = Math.min(ids.length, shown + 25);
       more.hidden = shown >= ids.length;
@@ -349,7 +412,7 @@ async function loadRelated(entity) {
   return el('section', {}, el('h3', {}, 'Often named alongside'), el('div', { class: 'chips' },
     related.map(([id, weight]) => {
       const other = data.entityById.get(id);
-      return el('button', { class: 'chip', title: `${weight} verses`, onClick: () => go(app.view === 'graph' ? `#/g/${encodeURIComponent(id)}` : `#/e/${encodeURIComponent(id)}`) },
+      return el('button', { class: 'chip', title: `${weight} verses`, onClick: () => go(entityHash(id)) },
         other ? other.name : id, el('small', {}, weight));
     })));
 }
@@ -391,13 +454,13 @@ function setupSearch() {
     const reference = findReference(query);
     const terms = query.split(/\s+/);
     if (reference !== undefined) {
-      results.append(resultRow(verseRef(reference), snippet(verseText(reference), 120), `#/v/${reference}`, verseWorld(reference), []));
+      results.append(resultRow(verseRef(reference), snippet(verseText(reference), 120), verseHash(reference), verseWorld(reference), []));
     }
     for (const entity of searchEntities(query)) {
-      results.append(el('button', { class: 'result entity', onClick: () => { close(); go(`#/${app.view === 'graph' ? 'g' : 'e'}/${encodeURIComponent(entity.id)}`); } },
+      results.append(el('button', { class: 'result entity', onClick: () => { close(); go(entityHash(entity.id)); } },
         el('b', {}, entity.name), el('span', {}, `${entity.type} · ${entity.counts.ot + entity.counts.nt + entity.counts.q} verses`)));
     }
-    for (const id of searchVerses(query)) results.append(resultRow(verseRef(id), snippet(verseText(id), 130), `#/v/${id}`, verseWorld(id), terms));
+    for (const id of searchVerses(query)) results.append(resultRow(verseRef(id), snippet(verseText(id), 130), verseHash(id), verseWorld(id), terms));
     if (!results.children.length) results.append(el('p', { class: 'muted pad' }, 'No verses match.'));
     results.hidden = false;
   });
@@ -430,7 +493,7 @@ async function start() {
   renderLibrary();
   setupSearch();
   document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', () => {
-    if (tab.dataset.view === 'graph') go(app.entity ? `#/g/${encodeURIComponent(app.entity)}` : '#/g');
+    if (tab.dataset.view === 'graph') go('#/g');
     else go(app.selected !== null ? `#/v/${app.selected}` : '#/');
   }));
   window.addEventListener('hashchange', route);

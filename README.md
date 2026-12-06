@@ -11,7 +11,7 @@ npm run dev          # http://localhost:5190
 npm run build        # static site in dist/
 ```
 
-The app has three parts. **Read** browses the three texts by book and chapter; selecting a verse lists every connection grouped by text and kind, with the quoted words highlighted, a map of all its connections, and a link to the source page (PDF page for the KJV, quran.com for the Qur’an). **Search** takes words, names or a reference such as `john 3:16` (press `/` to focus it). **Names graph** is a 3D map of about 770 names; click one to read its verses in each text. Links are shareable: `#/v/<verse id>`, `#/e/<name>` and `#/g/<name>`.
+The app has three parts. **Read** browses the three texts by book and chapter; selecting a verse lists every connection grouped by text and kind, with the quoted words highlighted, a map of all its connections, and a link to the source page (PDF page for the KJV, quran.com for the Qur’an). **Search** takes words, names or a reference such as `john 3:16` (press `/` to focus it). **Universe** is a 3D solar system of the texts: three orbits (Old Testament, New Testament, Qur’an), each book a cluster of its verses, and a sun made of every name. Arcs carry the connections between books; click a verse to draw an arc to every one of its connections, a book to see every book it touches, or a name to light up all its verses. Links are shareable: `#/v/<verse id>`, `#/e/<name>`, and in the Universe `#/g`, `#/g/v/<verse id>`, `#/g/b/<book>` and `#/g/e/<name>`.
 
 `dist/` contains the KJV PDFs (public domain) and the full extracted text of all three books, all of which are public domain, so it can be published. Keep the Tanzil notice below with the Qur’an text.
 
@@ -44,6 +44,7 @@ Qur’an verses use the standard Ḥafṣ numbering (2:255 is Ayat al-Kursi). Pi
 
 - `public/data/worlds/index.json`: manifest, topics, relation kinds, counts.
 - `public/data/worlds/books/*.json`: one file per chapter with verse text, PDF pages, topics, entities and links.
+- `public/data/worlds/atlas.json`: connection counts between every two books, by kind, for the Universe arcs.
 - `public/data/worlds/entities.json` and `entity-graph.json`: every name with its verses in each text, and which names appear together.
 - `public/data/worlds/search.json`: every verse for full-text search.
 - `public/data/worlds/scripture-worlds.zip` and `vault/`: an Obsidian vault with a note per verse, topic and entity.

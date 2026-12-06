@@ -15,6 +15,9 @@ export const data = {
   manifest: null,
   verses: [], // [ref, world, book, text] indexed by verse id
   chapters: [], // flat, sorted by first verse id
+  books: [], // flat, sorted by first verse id
+  bookById: new Map(),
+  atlas: null,
   entities: [],
   entityById: new Map(),
   graph: null,
@@ -41,11 +44,29 @@ export async function loadCore() {
     }
   }
   data.chapters.sort((a, b) => a.start - b.start);
+  for (const world of manifest.worlds) for (const book of world.books) data.books.push({ ...book, world: world.id });
+  data.books.sort((a, b) => a.start - b.start);
+  data.books.forEach((book, index) => { book.index = index; data.bookById.set(book.id, book); });
 }
 
 export async function loadGraph() {
   if (!data.graph) data.graph = await getJson('entity-graph.json');
   return data.graph;
+}
+
+export async function loadAtlas() {
+  if (!data.atlas) data.atlas = await getJson('atlas.json');
+  return data.atlas;
+}
+
+export function bookOf(id) {
+  let low = 0;
+  let high = data.books.length - 1;
+  while (low < high) {
+    const middle = (low + high + 1) >> 1;
+    if (data.books[middle].start <= id) low = middle; else high = middle - 1;
+  }
+  return data.books[low];
 }
 
 export function locate(id) {

@@ -465,6 +465,27 @@ def write_vault(records, topics, manifest, pending, entities, related):
     temp.replace(archive_path)
 
 
+# Rings of the universe view, strongest evidence first: curated, cross-reference, shared name, meaning, shared words.
+KIND_GROUP = {'quotation': 0, 'explicit_reference': 0, 'shared_event': 0, 'shared_teaching': 0, 'contrast': 0,
+              'related_passage': 0, 'cross_reference': 1, 'shared_entity': 2, 'similar_meaning': 3,
+              'shared_wording': 4, 'shared_vocabulary': 4}
+
+
+def atlas_pairs(edges):
+    """How many connections run between every two books, by evidence group, for the 3D universe view."""
+    pairs = defaultdict(lambda: [0] * 5)
+    within = Counter()
+    for edge in edges:
+        left, right = edge.left.book_id, edge.right.book_id
+        if left == right:
+            within[left] += 1
+            continue
+        pairs[tuple(sorted((left, right)))][KIND_GROUP[edge.kind]] += 1
+    rows = [[a, b, *counts] for (a, b), counts in sorted(pairs.items()) if sum(counts) >= 2]
+    return {'groups': ['Curated parallels', 'Cross-references', 'Shared names', 'Similar meaning', 'Shared words'],
+            'pairs': rows, 'within': dict(within)}
+
+
 def browser_pack(records, edges, definitions, audits, directory, entities):
     books = defaultdict(list)
     for verse in records:
@@ -529,6 +550,7 @@ def browser_pack(records, edges, definitions, audits, directory, entities):
                 'verseCount': len(records), 'crossCount': sum(1 for e in edges if e.scope == 'cross'),
                 'edgeCount': len(edges), 'quoteCount': len(exemplars), 'crossExamples': cross}
     dump_json(OUTPUT / 'index.json', manifest)
+    dump_json(OUTPUT / 'atlas.json', atlas_pairs(edges))
     dump_json(OUTPUT / 'search.json', [[row.ref, row.corpus, row.book, row.text] for row in records])
     dump_json(ROOT / 'data' / 'import-audit.json', {'inputs': audits, 'coverage': [
         {key: world[key] for key in ('id', 'verseCount', 'wordCount', 'sentenceCount', 'reviewCount', 'internalCount', 'digest')}
