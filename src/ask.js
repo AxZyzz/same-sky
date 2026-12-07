@@ -107,7 +107,8 @@ export function createAsk({ openVerse, lightUp }) {
       waiting.replaceWith(answerBubble(result));
     } catch (error) {
       waiting.replaceWith(el('div', { class: 'ask-bubble bot' }, el('p', { class: 'notice' },
-        'Ask needs the local search server, and it is not running. Start it with ', el('code', {}, 'npm run search'), ' (npm run dev starts it for you), then ask again.')));
+        import.meta.env.DEV ? 'Ask is unavailable. Check the local search server or run npm run search.'
+          : 'Ask is temporarily unavailable. Try again in a moment.')));
     }
     busy = false;
     messages.scrollTop = messages.scrollHeight;

@@ -15,6 +15,21 @@ The app has three parts. **Read** browses the three texts by book and chapter; s
 
 `dist/` contains the KJV PDFs (public domain) and the full extracted text of all three books, all of which are public domain, so it can be published. Keep the Tanzil notice below with the Qur’an text.
 
+The homepage at `/` introduces Same Sky and links to `/explore.html#/g`. Bookmarked reader and universe links at the old root hash routes open the corresponding view in the explorer.
+
+## Deploy to Netlify
+
+From a checkout with the generated scripture pack and model in place, run:
+
+```sh
+npm run build:netlify
+npx netlify-cli deploy --no-build
+# After checking the draft deploy:
+npx netlify-cli deploy --no-build --prod
+```
+
+The Netlify build stages the English scripture pack, both Bible PDFs, the Obsidian vault, and the search assets. A Netlify function runs Ask and meaning search with the same model and verse embeddings as local development. Link the checkout to your Netlify project once with `npx netlify-cli link`. The generated data, original PDFs, and model are needed on the deployment machine and are omitted from the Git repository.
+
 ## Build the data
 
 ```sh

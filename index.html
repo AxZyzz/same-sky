@@ -3,34 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Same Sky</title>
-  <meta name="description" content="Read the Old Testament, New Testament and Qur’an side by side and follow the connections between their verses.">
+  <meta name="description" content="Explore the connections between verses in the Old Testament, New Testament, and English Qur’an.">
+  <title>Same Sky | Explore the Bible and Qur’an</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='20' r='5' fill='%23ffba6b'/%3E%3Ccircle cx='23' cy='20' r='5' fill='%23a2adff'/%3E%3Ccircle cx='16' cy='9' r='5' fill='%2363e6c9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/landing.css">
+  <script>
+    // Older verse and universe links were shared from the site root.
+    if (location.hash.startsWith('#/')) location.replace('./explore.html' + location.search + location.hash);
+  </script>
 </head>
 <body>
-  <div id="app">
-    <header class="top">
-      <a class="brand" href="#/" aria-label="Same Sky home"><span class="mark"><i></i><i></i><i></i></span>Same Sky</a>
-      <nav class="tabs" aria-label="Views">
-        <button data-view="read" class="tab active">Read</button>
-        <button data-view="graph" class="tab">Universe</button>
+  <header class="masthead" id="top">
+    <div class="shell">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Same Sky</a>
+      <nav aria-label="On this page">
+        <a href="#how-to-use">How to use</a>
+        <a href="#sources">Sources</a>
       </nav>
-      <button id="ask-open" class="ask-button" type="button" aria-label="Open the Ask panel">Ask</button>
-      <div class="search">
-        <input id="search" type="search" placeholder="Search words, names, or a reference like John 3:16" autocomplete="off" spellcheck="false" aria-label="Search">
-        <div id="results" class="results" hidden></div>
+    </div>
+  </header>
+  <main>
+    <section class="shell hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Where the Bible and Qur’an connect</h1>
+        <p>Trace links between verses in the Old Testament, New Testament, and English Qur’an. Compare shared stories and teachings in a 3D graph.</p>
+        <a class="primary" href="./explore.html#/g">Explore the graph <span aria-hidden="true">→</span></a>
+        <p class="example">
+          <a href="./explore.html#/v/1092">See Joseph’s dream</a>
+          <span>Genesis 37:9 and Qur’an 12:4</span>
+        </p>
       </div>
-    </header>
-    <main class="layout">
-      <aside id="library" class="library" aria-label="Library"></aside>
-      <section id="stage" class="stage">
-        <div id="reader" class="reader"></div>
-        <div id="graph" class="graph" hidden></div>
-      </section>
-      <aside id="inspector" class="inspector" aria-label="Details"></aside>
-    </main>
-    <div id="loading" class="loading">Loading 37,450 verses…</div>
-  </div>
-  <script type="module" src="/src/main.js"></script>
+      <figure class="universe">
+        <div class="orbit-art" aria-hidden="true">
+          <img src="/src/landing-orbits.webp" width="1320" height="920" alt="">
+          <span class="orbit orbit-ot"><i></i></span>
+          <span class="orbit orbit-nt"><i></i></span>
+          <span class="orbit orbit-q"><i></i></span>
+        </div>
+        <figcaption class="legend">
+          <span><i class="dot dot-ot" aria-hidden="true"></i>Old Testament</span>
+          <span><i class="dot dot-nt" aria-hidden="true"></i>New Testament</span>
+          <span><i class="dot dot-q" aria-hidden="true"></i>Qur’an</span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="guide" id="how-to-use" aria-labelledby="guide-title">
+      <div class="shell">
+        <h2 id="guide-title">How to use Same Sky</h2>
+        <ol class="steps" role="list">
+          <li>
+            <h3>Start with a search</h3>
+            <p>Look up a verse like John 3:16, search for a theme like charity, or ask a question in plain English.</p>
+          </li>
+          <li>
+            <h3>Follow a connection</h3>
+            <p>Select a verse in the graph to see related passages and the reason for each link.</p>
+          </li>
+          <li>
+            <h3>Read the passages together</h3>
+            <p>Compare the two verses and use their source links to see where the texts agree and where they differ.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="sources" id="sources" aria-labelledby="sources-title">
+    <div class="shell">
+      <h2 id="sources-title">Sources</h2>
+      <ul class="source-links">
+        <li><a href="./sources/KJVold.pdf">Old Testament (KJV)</a></li>
+        <li><a href="./sources/KJVnew.pdf">New Testament (KJV)</a></li>
+        <li><a href="https://tanzil.net/trans/">Qur’an (Pickthall, via Tanzil)</a></li>
+        <li><a href="https://www.openbible.info/labs/cross-references/">Cross-references (OpenBible.info)</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

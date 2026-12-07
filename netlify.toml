@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "dist"
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions.scripture-search]
+  external_node_modules = ["onnxruntime-web"]
+  included_files = ["netlify/search-assets/**"]

@@ -342,7 +342,8 @@ async function showMatches(query) {
   } catch (error) {
     clear(inspector);
     inspector.append(el('p', { class: 'eyebrow' }, 'Search by meaning'), el('h2', {}, `“${query}”`),
-      el('p', { class: 'notice' }, 'Meaning search is not running. Start it with npm run search (npm run dev starts it for you).'));
+      el('p', { class: 'notice' }, import.meta.env.DEV ? 'Meaning search is unavailable. Check the local search server or run npm run search.'
+        : 'Meaning search is temporarily unavailable. Try again in a moment.'));
     app.graph.clear(true);
     return;
   }
@@ -540,7 +541,8 @@ function setupSearch() {
       if (error.name === 'AbortError' || mine !== latest) return;
       clear(section);
       section.append(heading('Similar in meaning'),
-        el('p', { class: 'muted pad' }, 'Meaning search is not running. Start it with ', el('code', {}, 'npm run search'), ' (npm run dev starts it for you).'));
+        el('p', { class: 'muted pad' }, import.meta.env.DEV ? 'Meaning search is unavailable. Check the local search server or run npm run search.'
+          : 'Meaning search is temporarily unavailable. Try again in a moment.'));
     });
   }, 220);
   const resultRow = (ref, text, hash, world, terms, score) => el('button', { class: 'result', onClick: () => { close(); go(hash); } },

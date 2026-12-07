@@ -147,7 +147,7 @@ export function searchEntities(query, limit = 6) {
     .slice(0, limit);
 }
 
-// Meaning search: asks the local server (scripts/semantic_server.py) for the verses closest in meaning to a query.
+// The Vite dev server and the Netlify function provide the same search API.
 export async function searchByMeaning(query, count = 40, signal) {
   const response = await fetch(`api/semantic?q=${encodeURIComponent(query)}&k=${count}`, { signal });
   if (!response.ok) throw new Error(`Meaning search answered ${response.status}`);

@@ -22,8 +22,9 @@ function meaningSearch() {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
+  publicDir: mode === 'netlify' ? false : 'public',
   plugins: [meaningSearch()],
   server: {
     host: 'localhost',
@@ -31,5 +32,13 @@ export default defineConfig({
     strictPort: true,
     proxy: { '/api': `http://127.0.0.1:${SEARCH_PORT}` },
   },
-  build: { chunkSizeWarningLimit: 900 },
-});
+  build: {
+    chunkSizeWarningLimit: 900,
+    rolldownOptions: {
+      input: [
+        fileURLToPath(new URL('./index.html', import.meta.url)),
+        fileURLToPath(new URL('./explore.html', import.meta.url)),
+      ],
+    },
+  },
+}));

@@ -8,3 +8,5 @@ public/sources/
 scripts/models/
 data/cache/
 data/external/
+.netlify/
+netlify/search-assets/
